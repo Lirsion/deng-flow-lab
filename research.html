@@ -12,6 +12,25 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="research.css?v=paper-figures" />
   <link rel="stylesheet" href="lab-content.css" />
+  <style>
+    @media (min-width: 901px) {
+      .research-page .research-grid {
+        max-width: 78rem;
+        box-sizing: border-box;
+        margin-inline: auto;
+        padding-inline: clamp(1rem, 2.5vw, 2rem);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .research-page .research-card.card-large {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      }
+      .research-page .research-figure > a {
+        height: clamp(13rem, 23vw, 19rem);
+        aspect-ratio: auto;
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      }
+    }
+  </style>
 </head>
 <body class="inner-page research-page">
   <a class="skip-link" href="#main">跳至正文</a>
@@ -23,7 +42,7 @@
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">菜单</button>
     <nav id="nav" aria-label="主导航">
       <a href="index.html">首页</a>
-      <a href="research.html?v=mobile-images-2" aria-current="page">研究</a>
+      <a href="research.html?v=wide-layout-1" aria-current="page">研究</a>
       <a href="publications.html">成果</a>
       <a href="people.html?v=mobile-images-2">团队</a>
       <a href="activities.html?v=mobile-images-2">活动</a>
