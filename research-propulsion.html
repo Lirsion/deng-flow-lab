@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="拍翼的研究问题、方法和相关论文。" />
+  <meta name="theme-color" content="#090b0c" />
+  <title>拍翼 · Deng Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="research.css?v=paper-figures" />
+  <link rel="stylesheet" href="lab-content.css" />
+</head>
+<body class="inner-page research-page">
+  <a class="skip-link" href="#main">跳至正文</a>
+  <header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="邓见课题组首页">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>DENG LAB</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">菜单</button>
+    <nav id="nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="research.html" aria-current="page">研究</a>
+      <a href="publications.html">成果</a>
+      <a href="people.html">团队</a>
+      <a href="activities.html">活动</a>
+      <a href="join.html">加入我们</a>
+    </nav>
+    <a class="header-link" href="https://www.researchgate.net/profile/Jian-Deng-18" target="_blank" rel="noreferrer">ResearchGate</a>
+  </header>
+
+  <main id="main">
+    <div class="topic-toolbar"><nav class="page-links" aria-label="研究方向"><a href="research.html">全部研究方向</a><a href="research-stratified-flow.html">分层流</a><a href="research-fluid-structure.html">流固耦合与稳定性</a><a href="research-data-driven.html">数据驱动流动建模</a><a href="research-cavitation.html">空化与多相流</a><a href="research-fish-schools.html">鱼群集体游动</a></nav></div>
+    <section class="topic" id="propulsion" aria-labelledby="propulsion-title">
+      <div class="topic-primary">
+        <p class="section-kicker">扑翼运动与能量转换</p>
+        <h1 id="propulsion-title">拍翼</h1>
+        <h3>研究问题</h3>
+        <p>鱼尾和翼片的往复运动可以产生推力，也可以从来流中提取能量。我们以周期扑动的翼型为简化模型，研究升沉、俯仰及两者的相位关系如何改变尾迹和受力，并比较均匀流与密度分层流中的推进表现。</p>
+        <h3>研究方法</h3>
+        <p>在数值模拟中改变翼片的扑动频率、行程和来流条件，比较每个周期产生的推力与消耗的功率。斯特劳哈尔数用来衡量扑动频率和行程相对于来流速度的大小，内弗劳德数则用来表征密度分层的影响。两者结合，可以比较不同分层强度下效率最高的工况。</p>
+        </div>
+      <figure class="topic-figure">
+        <a href="assets/research/foil.png" target="_blank" rel="noopener" aria-label="查看拍翼原图"><img src="assets/research/foil.png" alt="扑翼的升沉和俯仰运动示意图" loading="lazy" /></a>
+        <figcaption><a href="https://doi.org/10.3390/biomimetics11020086">Kandel、Wang 与 Deng（2026），图 1</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+      </figure>
+      <section class="research-cases" aria-labelledby="research-cases">
+        <h2 id="research-cases">研究案例</h2>
+        <p>同一种振荡翼既可以产生推力，也可以从来流取能。分层环境还会改变翼的受力和尾流。</p>
+        <nav class="page-links" aria-label="研究案例导航"><a href="#case-1">俯仰翼何时更省功</a><a href="#case-2">分层如何改变最佳拍动频率</a><a href="#case-3">同一片翼如何切换到取能</a></nav>
+        <article class="research-case" aria-labelledby="case-1">
+          <div class="case-text">
+            <h3 id="case-1">俯仰翼何时更省功</h3>
+            <a class="case-reference" href="https://doi.org/10.1088/1748-3190/ac7fd4">Bioinspiration &amp; Biomimetics · 2022</a>
+            <p>研究以二维 NACA0015 翼型为对象，在均匀流体和不同密度分层条件下施加周期俯仰，并比较平均推力与输入功率。</p>
+            <p>在论文中比较的一组振幅条件下，弗劳德数为 2 时推进效率比均匀流体提高约 18.3%。弗劳德数降至 1 时，更强的内波与推进效率降低相伴。密度分层的影响因此取决于运动参数与流体条件。</p>
+          </div>
+          <figure class="case-figure"><a href="assets/research/pitching-foil-wakes.webp" target="_blank" rel="noopener" aria-label="放大查看：俯仰翼在不同条件和时刻下的涡量场"><img src="assets/research/pitching-foil-wakes.webp" width="793" height="649" loading="lazy" alt="俯仰翼在不同条件和时刻下的涡量场"></a><figcaption>俯仰翼在不同条件和时刻下的涡量场。<a href="https://doi.org/10.1088/1748-3190/ac7fd4">Kandel 与 Deng（2022）</a></figcaption></figure>
+        </article>
+        <article class="research-case" aria-labelledby="case-2">
+          <div class="case-text">
+            <h3 id="case-2">分层如何改变最佳拍动频率</h3>
+            <a class="case-reference" href="https://doi.org/10.1017/jfm.2025.283">Journal of Fluid Mechanics · 2025</a>
+            <p>研究通过改变分层强度与扑动频率，比较振荡翼在不同斯特劳哈尔数下的推进效率，并分析影响推力的翼面压力。</p>
+            <p>较强的密度分层使效率最高的斯特劳哈尔数增大。不同密度流体被卷吸到翼附近后，浮力效应改变翼面压力分布，进而改变推力与功率之间的关系。</p>
+          </div>
+          <figure class="case-figure"><a href="assets/research/optimal-strouhal-original.webp" target="_blank" rel="noopener" aria-label="放大查看：最佳斯特劳哈尔数与弗劳德数的关系，原论文子图（b）"><img src="assets/research/optimal-strouhal-original.webp" width="570" height="547" loading="lazy" alt="最佳斯特劳哈尔数与弗劳德数的关系，原论文子图（b）"></a><figcaption>最佳斯特劳哈尔数与弗劳德数的关系，原论文子图（b）。<a href="https://doi.org/10.1017/jfm.2025.283">Wang、Kandel 与 Deng（2025）</a></figcaption></figure>
+        </article>
+        <article class="research-case" aria-labelledby="case-3">
+          <div class="case-text">
+            <h3 id="case-3">同一片翼如何切换到取能</h3>
+            <a class="case-reference" href="https://doi.org/10.3390/biomimetics11020086">Kandel 等 · Biomimetics · 2026</a>
+            <p>这篇综述把推进翼和取能翼放在同一框架下比较，追踪升沉、俯仰与非定常流体力在一个运动周期中的相位关系。</p>
+            <p>推进模式下，执行机构向流体做功并产生推力。取能模式下，流体对翼的净做功可供回收。运动的频率、振幅和相位一起决定在周期内哪一项做功占优势。</p>
+          </div>
+          <figure class="case-figure"><a href="assets/research/foil-energy-span.webp" target="_blank" rel="noopener"><img src="assets/research/foil-energy-span.webp" width="1800" height="1200" loading="lazy" alt="拍翼展弦比与能量采集效率的关系"></a><figcaption>拍翼展弦比与能量采集效率的关系。<a href="https://www.mdpi.com/2313-7673/11/2/86#fig_body_display_biomimetics-11-00086-f009">Kandel 等（2026），图 9，据 Deng 等的模拟数据重绘</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+        </article>
+      </section>
+      <div class="topic-papers paper-list">
+        <h2>相关论文</h2>
+        <p>从二维翼型的尾迹与推进效率出发，进一步比较密度分层对最佳扑动参数的影响，并联系扑翼能量采集。</p>
+        <ul>
+          <li>
+            <small>2026 · Biomimetics</small>
+            <a href="https://doi.org/10.3390/biomimetics11020086">Flapping Foil-Based Propulsion and Power Generation: A Comprehensive Review</a>
+            <p>梳理扑翼推进与流动能量采集的共同参数，包括扑动运动学、翼型与尾迹，并比较两类应用的性能指标。</p>
+          </li>
+          <li>
+            <small>2025 · Journal of Fluid Mechanics</small>
+            <a href="https://doi.org/10.1017/jfm.2025.283">Optimal Strouhal numbers for oscillatory propulsion in density stratified fluids</a>
+            <p>分析密度分层如何改变最优斯特劳哈尔数，并从翼面压力与推力解释分层条件下的效率变化。</p>
+          </li>
+          <li>
+            <small>2022 · Bioinspiration &amp; Biomimetics</small>
+            <a href="https://doi.org/10.1088/1748-3190/ac7fd4">Swimming in density-stratified fluid: study on a flapping foil</a>
+            <p>对比均匀流与分层流中的俯仰翼型，说明分层强度可通过改变尾迹和内部波影响推进效率。</p>
+          </li>
+          <li>
+            <small>2016 · Physics of Fluids</small>
+            <a href="https://doi.org/10.1063/1.4961566">The correlation between wake transition and propulsive efficiency of a flapping foil: A numerical study</a>
+            <p>用数值模拟比较不同扑动方式下的尾迹转变，考察涡结构变化与推进效率之间的关系。</p>
+          </li>
+        </ul>
+        <p><a href="publications.html#propulsion">在成果页查看此方向</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>DENG LAB</span></a>
+    <p>Flow · Structure · Intelligence</p>
+    <p>© <span id="year"></span> Deng Lab · Zhejiang University</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

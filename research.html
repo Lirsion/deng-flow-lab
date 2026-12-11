@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="课题组的六个研究方向与专页。" />
+  <meta name="theme-color" content="#090b0c" />
+  <title>研究方向 · Deng Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="research.css?v=paper-figures" />
+  <link rel="stylesheet" href="lab-content.css" />
+</head>
+<body class="inner-page research-page">
+  <a class="skip-link" href="#main">跳至正文</a>
+  <header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="邓见课题组首页">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>DENG LAB</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">菜单</button>
+    <nav id="nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="research.html" aria-current="page">研究</a>
+      <a href="publications.html">成果</a>
+      <a href="people.html">团队</a>
+      <a href="activities.html">活动</a>
+      <a href="join.html">加入我们</a>
+    </nav>
+    <a class="header-link" href="https://www.researchgate.net/profile/Jian-Deng-18" target="_blank" rel="noreferrer">ResearchGate</a>
+  </header>
+
+  <main id="main">
+    <header class="detail-intro page-intro">
+      <h1>研究方向</h1>
+      <p>选择一个方向查看研究问题、方法、代表性发现和相关论文。</p>
+      <nav class="page-links" aria-label="研究方向目录"><a href="research-propulsion.html">拍翼</a><a href="research-stratified-flow.html">分层流</a><a href="research-fluid-structure.html">流固耦合与稳定性</a><a href="research-data-driven.html">数据驱动流动建模</a><a href="research-cavitation.html">空化与多相流</a><a href="research-fish-schools.html">鱼群集体游动</a></nav>
+    </header>
+      <div class="research-grid">
+        <article class="research-card card-large reveal" id="propulsion">
+          <figure class="research-figure">
+            <a href="assets/research/foil.png" target="_blank" rel="noopener" aria-label="查看扑翼运动原图"><img src="assets/research/foil.png" alt="扑翼的升沉与俯仰运动，以及其扫掠范围" loading="lazy" /></a>
+            <figcaption><a href="https://doi.org/10.3390/biomimetics11020086">Kandel, Wang &amp; Deng · <i>Biomimetics</i> 11, 86 (2026) · 图 1</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+          </figure>
+          <div class="card-copy">
+            <p class="card-index">A · Bio-inspired</p>
+            <h3>拍翼</h3>
+            <p>以周期扑动的翼型为模型，研究升沉、俯仰和尾迹涡如何共同决定推力与效率。比较均匀流和密度分层流中的推进表现，也考察翼片在来流中提取能量的条件。</p>
+            <ul><li>扑翼推进与能量采集</li><li>自主游动与群体水动力学</li><li>分层流中的运动</li></ul>
+            <a class="research-more" href="research-propulsion.html">了解拍翼</a>
+          </div>
+        </article>
+        <article class="research-card card-large reveal" id="stratified-flow">
+          <figure class="research-figure">
+              <div class="stratified-schematic">
+                <div class="stratified-layer stratified-layer-light">低密度液体</div>
+                <div class="stratified-layer stratified-layer-interface">密度跃层</div>
+                <div class="stratified-layer stratified-layer-dense">高密度液体</div>
+                <span class="stratified-particle" aria-hidden="true"></span>
+                <span class="stratified-arrow" aria-hidden="true">↓</span>
+              </div>
+            <figcaption>颗粒穿过密度跃层的示意图</figcaption>
+          </figure>
+          <div class="card-copy">
+            <h3>分层流</h3>
+            <p>研究密度分层如何改变单颗粒的沉降与回弹、并排颗粒的尾流与相互作用，以及拍翼的推力和效率。</p>
+            <a class="research-more" href="research-stratified-flow.html">了解分层流</a>
+          </div>
+        </article>
+        <article class="research-card reveal" id="fluid-structure">
+          <figure class="research-figure">
+            <a href="assets/research/filament.png" target="_blank" rel="noopener" aria-label="查看柔性细丝原图"><img src="assets/research/filament.png" alt="液滴撞击后柔性细丝在不同工况下的变形轨迹与实验影像" loading="lazy" /></a>
+            <figcaption><a href="https://doi.org/10.1103/PhysRevResearch.6.043003">Lu, Mao, Brandt &amp; Deng · <i>Phys. Rev. Research</i> 6, 043003 (2024) · 图 3</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+          </figure>
+          <div class="card-copy">
+            <p class="card-index">B · Fluid–structure</p>
+            <h3>流固耦合与稳定性</h3>
+            <p>从液滴撞击柔性细丝到振动圆柱的尾迹，研究流体载荷如何导致结构屈曲，振动与密度分层又如何改变涡脱落。结合实验、数值模拟和稳定性分析，识别运动模式发生变化的条件。</p>
+            <a class="research-more" href="research-fluid-structure.html">了解流固耦合与稳定性</a>
+          </div>
+        </article>
+        <article class="research-card dark-card reveal" id="data-driven">
+          <figure class="research-figure">
+            <a href="assets/research/rans.webp" target="_blank" rel="noopener" aria-label="查看流场对比原图"><img src="assets/research/rans.webp" alt="直接数值模拟、机器学习和 RANS 预测的流向平均速度等值图与流线" loading="lazy" /></a>
+            <figcaption><a href="https://doi.org/10.3389/fphy.2024.1347657">Chen &amp; Deng · <i>Front. Phys.</i> 12, 1347657 (2024) · 图 14</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+          </figure>
+          <div class="card-copy">
+            <p class="card-index">C · Data-driven</p>
+            <h3>数据驱动流动建模</h3>
+            <p>用高保真流场数据改进分离流的湍流模型，用在线动态模态分解从尾迹观测中更新控制模型，并探索用物理信息神经网络求解带运动边界的流动。</p>
+            <a class="research-more" href="research-data-driven.html">了解数据驱动流动建模</a>
+          </div>
+        </article>
+        <article class="research-card reveal" id="cavitation">
+          <figure class="research-figure">
+            <a href="assets/research/ben-zhang-hydrofoil.webp" target="_blank" rel="noopener" aria-label="放大查看：扭曲水翼附近的云空化结构"><img src="assets/research/ben-zhang-hydrofoil.webp" width="463" height="241" loading="lazy" alt="扭曲水翼附近的云空化结构"></a>
+            <figcaption><a href="https://doi.org/10.1063/5.0277798">Ben Zhang 等 · <i>Physics of Fluids</i> 37, 073365（2025）</a></figcaption>
+          </figure>
+          <div class="card-copy">
+            <p class="card-index">D · Multiphase</p>
+            <h3>空化与多相流</h3>
+            <p>从单个空化泡到泡群和水翼叶尖涡，研究气泡何时出现、如何生长与溃灭。用界面解析和多尺度计算追踪气泡、射流与压力波，并考察这些过程与空蚀风险的关系。</p>
+            <a class="research-more" href="research-cavitation.html">了解空化与多相流</a>
+          </div>
+        </article>
+        <article class="research-card reveal" id="fish-schools">
+          <figure class="research-figure">
+            <a href="assets/research/fish-school.jpg" target="_blank" rel="noopener" aria-label="查看鱼群集体游动原图"><img src="assets/research/fish-school.jpg" alt="鱼群集体游动数值模拟的图文摘要" loading="lazy" /></a>
+            <figcaption><a href="https://doi.org/10.1017/jfm.2025.216">Mao, Wang, Mao &amp; Deng · <i>J. Fluid Mech.</i> 1009, A26 (2025) · 图文摘要</a><br />© 2025 作者，Cambridge University Press 出版</figcaption>
+          </figure>
+          <div class="card-copy">
+            <p class="card-index">Collective swimming</p>
+            <h3>鱼群集体游动</h3>
+            <p>研究局部邻居互动与鱼体尾迹如何共同塑造鱼群队形。把个体行为模型与流体模拟耦合，比较紧密成群、稀疏成群和环游时的速度变化及推进能耗。</p>
+            <a class="research-more" href="research-fish-schools.html">了解鱼群集体游动</a>
+          </div>
+        </article>
+      </div>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>DENG LAB</span></a>
+    <p>Flow · Structure · Intelligence</p>
+    <p>© <span id="year"></span> Deng Lab · Zhejiang University</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

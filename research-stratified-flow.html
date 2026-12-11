@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="课题组关于密度分层流的研究，涵盖颗粒沉降、尾流演化和拍翼推进。" />
+  <meta name="theme-color" content="#090b0c" />
+  <title>分层流 · Deng Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="research.css?v=paper-figures" />
+  <link rel="stylesheet" href="lab-content.css" />
+</head>
+<body class="inner-page research-page">
+  <a class="skip-link" href="#main">跳至正文</a>
+  <header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="邓见课题组首页">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>DENG LAB</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">菜单</button>
+    <nav id="nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="research.html" aria-current="page">研究</a>
+      <a href="publications.html">成果</a>
+      <a href="people.html">团队</a>
+      <a href="activities.html">活动</a>
+      <a href="join.html">加入我们</a>
+    </nav>
+    <a class="header-link" href="https://www.researchgate.net/profile/Jian-Deng-18" target="_blank" rel="noreferrer">ResearchGate</a>
+  </header>
+
+  <main id="main">
+    <div class="topic-toolbar"><nav class="page-links" aria-label="研究方向"><a href="research.html">全部研究方向</a><a href="research-propulsion.html">拍翼</a><a href="research-fluid-structure.html">流固耦合与稳定性</a><a href="research-data-driven.html">数据驱动流动建模</a><a href="research-cavitation.html">空化与多相流</a><a href="research-fish-schools.html">鱼群集体游动</a></nav></div>
+    <section class="topic" id="stratified-flow" aria-labelledby="stratified-flow-title">
+      <div class="topic-primary">
+        <h1 id="stratified-flow-title">分层流</h1>
+        <p class="stratified-lead">密度分层中的颗粒沉降与拍翼推进</p>
+        <h2>研究问题</h2>
+        <p>温度或盐度随深度变化会使水体形成密度分层。颗粒穿过由轻到重的密度跃层时，可能会减速、滞留，甚至短暂向上运动。两颗粒并排沉降时，分层还会改变它们之间的流体作用。</p>
+        <h2>研究方法</h2>
+        <p>用粒子图像测速记录单颗粒穿越跃层时的瞬态尾迹，结合三维数值模拟分析受力。通过改变跃层厚度和分层强度，并比较单颗粒与并排双颗粒，区分浮力和尾迹结构各自的影响。</p>
+        <h2>主要发现</h2>
+        <p>单颗粒回弹发生在尾迹脱离之后，沿轴线形成的向上射流对运动反转起关键作用。跃层厚度会改变残留轻流体脱离的方式。对并排沉降的双颗粒，实验与模拟显示，分层可减弱尾迹引起的横向漂移，使颗粒分离距离缩短。</p>
+      </div>
+      <figure class="topic-figure">
+        <div class="stratified-schematic">
+                <div class="stratified-layer stratified-layer-light">低密度液体</div>
+                <div class="stratified-layer stratified-layer-interface">密度跃层</div>
+                <div class="stratified-layer stratified-layer-dense">高密度液体</div>
+                <span class="stratified-particle" aria-hidden="true"></span>
+                <span class="stratified-arrow" aria-hidden="true">↓</span>
+              </div>
+        <figcaption>单颗粒穿过密度跃层的示意图</figcaption>
+      </figure>
+      <section class="research-cases" aria-labelledby="research-cases">
+        <h2 id="research-cases">研究案例</h2>
+        <p>从单颗粒穿越密度跃层到双颗粒并排沉降，三个案例展示了密度分层如何改变颗粒运动及其尾流。</p>
+        <nav class="page-links" aria-label="研究案例导航"><a href="#case-1">跃层厚度如何影响球体回弹</a><a href="#case-2">脱落尾流怎样促成反向运动</a><a href="#case-3">密度分层为何缩小双体的侧向分离</a></nav>
+        <article class="research-case" aria-labelledby="case-1">
+          <div class="case-text">
+            <h3 id="case-1">跃层厚度如何影响球体回弹</h3>
+            <a class="case-reference" href="https://doi.org/10.1103/PhysRevE.108.065108">Wang 等 · Physical Review E · 2023</a>
+            <p>密度跃层把上方轻液与下方重液隔开。研究改变过渡层厚度，跟踪下沉球体的速度，以及随着球体被拖入下层的轻液尾迹。</p>
+            <p>在较薄的过渡层中，球体带下去的部分轻液会向侧方脱落。这削弱了尾迹对球体的阻滞，并抑制研究所考察条件下的回弹。</p>
+          </div>
+          <figure class="case-figure"><a href="assets/research/particle-wake-layer-thickness.webp" target="_blank" rel="noopener" aria-label="放大查看：球形颗粒穿过密度跃层后形成的尾流"><img src="assets/research/particle-wake-layer-thickness.webp" width="323" height="312" loading="lazy" alt="球形颗粒穿过密度跃层后形成的尾流"></a><figcaption>球形颗粒穿过密度跃层后形成的尾流。<a href="https://doi.org/10.1103/PhysRevE.108.065108">Wang 等（2023）</a></figcaption></figure>
+        </article>
+        <article class="research-case" aria-labelledby="case-2">
+          <div class="case-text">
+            <h3 id="case-2">脱落尾流怎样促成反向运动</h3>
+            <a class="case-reference" href="https://doi.org/10.1017/jfm.2024.663">Wang 等 · Journal of Fluid Mechanics · 2024</a>
+            <p>研究结合粒子图像测速与受力分析，跟踪下沉球体和附着其后的低密度流体，并比较下降早期和尾流脱落后的流场与受力。</p>
+            <p>在下降早期，浮力和阻力影响减速。在研究所观察的反转过程中，轻尾流脱落并形成轴向上冲射流，脱落后演化的流动结构继续改变球体运动。</p>
+          </div>
+          <figure class="case-figure"><a href="assets/research/particle-bouncing-wake.webp" target="_blank" rel="noopener" aria-label="放大查看：颗粒沉降时的实验图像，红色虚线标示密度跃层范围"><img src="assets/research/particle-bouncing-wake.webp" width="209" height="339" loading="lazy" alt="颗粒沉降时的实验图像，红色虚线标示密度跃层范围"></a><figcaption>颗粒沉降时的实验图像，红色虚线标示密度跃层范围。<a href="https://doi.org/10.1017/jfm.2024.663">Wang、Kandel 等（2024）</a></figcaption></figure>
+        </article>
+        <article class="research-case" aria-labelledby="case-3">
+          <div class="case-text">
+            <h3 id="case-3">密度分层为何缩小双体的侧向分离</h3>
+            <a class="case-reference" href="https://doi.org/10.1063/5.0310766">Wang 等 · Physics of Fluids · 2026</a>
+            <p>研究比较两个下沉物体在均匀流体与分层流体中的轨迹，分析近处尾流的偏转和远处尾流诱导的速度如何改变横向运动。</p>
+            <p>均匀流体中，偏斜尾流和较远处的流动共同促成侧向分离。分层条件下，尾流更接近轴对称，物体的横向分离减弱。</p>
+          </div>
+          <figure class="case-figure"><a href="assets/research/settling-particle-pairs.webp" target="_blank" rel="noopener" aria-label="放大查看：不同初始间距下，并排颗粒在三个沉降深度的尾流结构"><img src="assets/research/settling-particle-pairs.webp" width="683" height="698" loading="lazy" alt="不同初始间距下，并排颗粒在三个沉降深度的尾流结构"></a><figcaption>不同初始间距下，并排颗粒在三个沉降深度的尾流结构。<a href="https://doi.org/10.1063/5.0310766">Wang 等（2026）</a></figcaption></figure>
+        </article>
+      </section>
+      <div class="topic-papers paper-list">
+        <h2>相关文章</h2>
+        <ul>
+          <li>
+            <small>2026 · Physics of Fluids</small>
+            <a href="https://doi.org/10.1063/5.0310766">Settling of side-by-side particle pairs in density-stratified fluid at moderate Galileo numbers</a>
+            <small>Shuhong Wang, Xueming Shao, Jian Deng</small>
+            <p>对比均匀流和分层流中的并排双颗粒沉降。在所研究的条件下，分层使尾迹更接近轴对称，显著减小了颗粒的横向分离。</p>
+          </li>
+          <li>
+            <small>2025 · Journal of Fluid Mechanics</small>
+            <a href="https://doi.org/10.1017/jfm.2025.283">Optimal Strouhal numbers for oscillatory propulsion in density stratified fluids</a>
+            <small>Jiadong Wang, Prabal Kandel, Jian Deng</small>
+            <p>比较不同分层强度下振荡翼的推进效率，分析密度分层如何改变效率最高的斯特劳哈尔数。</p>
+          </li>
+          <li>
+            <small>2024 · Journal of Fluid Mechanics</small>
+            <a href="https://doi.org/10.1017/jfm.2024.663">Bouncing behaviour of a particle settling through a density transition layer</a>
+            <small>Shuhong Wang, Prabal Kandel, Jian Deng, C. P. Caulfield, Stuart B. Dalziel</small>
+            <p>结合粒子图像测速与数值模拟，观察尾迹脱离后形成的向上射流，并通过受力分解解释颗粒为何短暂反向运动。</p>
+          </li>
+          <li>
+            <small>2023 · Physical Review E</small>
+            <a href="https://doi.org/10.1103/PhysRevE.108.065108">Effect of layer thickness for the bounce of a particle settling through a density transition layer</a>
+            <small>Shuhong Wang, Jiadong Wang, Jian Deng</small>
+            <p>改变密度跃层厚度，考察轻流体尾迹的脱离过程。在模拟中的部分较薄跃层工况，残留轻流体的二次脱离会抑制颗粒回弹。</p>
+          </li>
+          <li>
+            <small>2022 · Bioinspiration &amp; Biomimetics</small>
+            <a href="https://doi.org/10.1088/1748-3190/ac7fd4">Swimming in density-stratified fluid: study on a flapping foil</a>
+            <small>Prabal Kandel, Jian Deng</small>
+            <p>比较俯仰翼在均匀流体和密度分层流体中的尾流、推力与推进效率。</p>
+          </li>
+        </ul>
+        <p><a href="publications.html#stratified-flow">在成果页查看分层流</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>DENG LAB</span></a>
+    <p>Flow · Structure · Intelligence</p>
+    <p>© <span id="year"></span> Deng Lab · Zhejiang University</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

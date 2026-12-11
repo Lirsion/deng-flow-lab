@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="鱼群集体游动的研究问题、方法和相关论文。" />
+  <meta name="theme-color" content="#090b0c" />
+  <title>鱼群集体游动 · Deng Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="research.css?v=research-cases" />
+  <link rel="stylesheet" href="lab-content.css" />
+</head>
+<body class="inner-page research-page">
+  <a class="skip-link" href="#main">跳至正文</a>
+  <header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="邓见课题组首页">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>DENG LAB</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">菜单</button>
+    <nav id="nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="research.html" aria-current="page">研究</a>
+      <a href="publications.html">成果</a>
+      <a href="people.html">团队</a>
+      <a href="activities.html">活动</a>
+      <a href="join.html">加入我们</a>
+    </nav>
+    <a class="header-link" href="https://www.researchgate.net/profile/Jian-Deng-18" target="_blank" rel="noreferrer">ResearchGate</a>
+  </header>
+
+  <main id="main">
+    <div class="topic-toolbar"><nav class="page-links" aria-label="研究方向"><a href="research.html">全部研究方向</a><a href="research-stratified-flow.html">分层流</a><a href="research-propulsion.html">拍翼</a><a href="research-fluid-structure.html">流固耦合与稳定性</a><a href="research-data-driven.html">数据驱动流动建模</a><a href="research-cavitation.html">空化与多相流</a></nav></div>
+    <section class="topic" id="fish-schools" aria-labelledby="fish-schools-title">
+      <div class="topic-primary">
+        <p class="section-kicker">从个体交互到集体队形</p>
+        <h1 id="fish-schools-title">鱼群集体游动</h1>
+        <h3>研究问题</h3>
+        <p>没有统一指令时，多条鱼如何形成同向游动的队形，或围绕同一中心环游？课题组从个体行为和水动力两方面研究这个问题，比较紧密成群、稀疏成群和环游等模式下的游速与能耗。</p>
+        <h3>研究方法</h3>
+        <p>模型分两部分：用自推进粒子描述个体如何响应邻近个体，用流体模拟计算摆动鱼体所受的水动力。两部分通过控制鱼体摆动节律的中枢模式发生器连接，使研究者能分别调整行为规则与流体条件，再比较队形、个体速度和群体平均速度。</p>
+        </div>
+      <figure class="topic-figure">
+        <a href="assets/research/fish-school.jpg" target="_blank" rel="noopener" aria-label="查看鱼群集体游动原图"><img src="assets/research/fish-school.jpg" alt="鱼群游动模拟中的涡量分布图文摘要" loading="lazy" /></a>
+        <figcaption><a href="https://doi.org/10.1017/jfm.2025.216">Mao 等（2025），图文摘要</a> · © 2025 作者，Cambridge University Press 出版</figcaption>
+      </figure>
+      <section class="research-cases" aria-labelledby="research-cases">
+        <h2 id="research-cases">研究案例</h2>
+        <p>从两条鱼的配合，到数十条鱼的集体运动，这三项研究逐步考察队形、邻居行为与尾流对游动的影响。</p>
+        <nav class="page-links" aria-label="研究案例导航"><a href="#case-1">双鱼环游如何节能</a><a href="#case-2">三种队形如何形成</a><a href="#case-3">从邻居规则到摆尾</a></nav>
+        <article class="research-case" aria-labelledby="case-1">
+          <div class="case-text">
+            <h3 id="case-1">双鱼环游如何节能</h3>
+            <a class="case-reference" href="https://doi.org/10.1103/PhysRevE.108.054603">Liu 等 · Physical Review E · 2023</a>
+            <p>两条模型鱼沿同一圆心的内外两条轨迹游动。数值模拟逐一改变鱼之间的位置差、距离和摆尾相位，比较维持前进和转向所需的功率。</p>
+            <p>内侧个体在较多组合下能节省能量。外侧个体也能获益，但更依赖足够小的间距和合适的摆尾配合。两条轨道上的位置差决定了个体遇到同伴尾流的时机。</p>
+          </div>
+          <figure class="case-figure"><a href="assets/research/fish-circular-wake.webp" target="_blank" rel="noopener" aria-label="放大查看：双个体环游形成的涡量场"><img src="assets/research/fish-circular-wake.webp" width="361" height="360" loading="lazy" alt="双个体环游形成的涡量场"></a><figcaption>双个体环游形成的涡量场。<a href="https://doi.org/10.1103/PhysRevE.108.054603">Liu 等（2023）</a></figcaption></figure>
+        </article>
+        <article class="research-case" aria-labelledby="case-2">
+          <div class="case-text">
+            <h3 id="case-2">三种队形如何形成</h3>
+            <a class="case-reference" href="https://doi.org/10.1017/jfm.2025.216">Mao 等 · Journal of Fluid Mechanics · 2025</a>
+            <p>模型把邻居驱动的局部行为规则与求解水动力的游动模型相结合。研究用 30 至 50 个个体比较群体结构、平均速度和游动能耗。</p>
+            <p>改变行为参数后，个体能形成紧密成群、稀疏成群或绕共同中心环游。部分队形可以节能，局部避碰和相干尾流则会让群体的平均速度随时间波动。</p>
+          </div>
+          <figure class="case-figure"><a href="assets/research/fish-hybrid-model.webp" target="_blank" rel="noopener" aria-label="放大查看：自推进粒子模型、鱼体运动模型与流体求解器的耦合"><img src="assets/research/fish-hybrid-model.webp" width="799" height="484" loading="lazy" alt="自推进粒子模型、鱼体运动模型与流体求解器的耦合"></a><figcaption>自推进粒子模型、鱼体运动模型与流体求解器的耦合。<a href="https://doi.org/10.1017/jfm.2025.216">Mao 等（2025），图 3</a></figcaption></figure>
+        </article>
+        <article class="research-case" aria-labelledby="case-3">
+          <div class="case-text">
+            <h3 id="case-3">从邻居规则到摆尾</h3>
+            <a class="case-reference" href="https://doi.org/10.1088/1748-3190/ae3c72">Mao 等 · Bioinspiration &amp; Biomimetics · 2026</a>
+            <p>自推进粒子模型用邻居的相对布局给出目标位置和朝向。经深度强化学习训练的控制策略再决定个体如何摆尾，流场求解器计算由此产生的运动和受力。</p>
+            <p>这套耦合框架让有实体形状的模型鱼跟随群体规则给出的轨迹，并保留尾流对邻居的影响。它把决定往哪里游的行为规则和决定怎样游过去的水动力放进了同一次模拟。</p>
+          </div>
+          <figure class="case-figure"><a href="assets/research/fish-heading-and-swimming.webp" target="_blank" rel="noopener" aria-label="放大查看：鱼体头部朝向与实际游动方向的夹角"><img src="assets/research/fish-heading-and-swimming.webp" width="539" height="295" loading="lazy" alt="鱼体头部朝向与实际游动方向的夹角"></a><figcaption>鱼体头部朝向与实际游动方向的夹角。<a href="https://doi.org/10.1088/1748-3190/ae3c72">Mao 等（2026）</a></figcaption></figure>
+        </article>
+      </section>
+      <div class="topic-papers paper-list">
+        <h2>相关论文</h2>
+        <p>从双个体的水动力相互作用入手，再看如何把局部行为规则与流体计算耦合，预测群体队形和能耗。</p>
+        <ul>
+          <li>
+            <small>2026 · Bioinspiration &amp; Biomimetics</small>
+            <a href="https://doi.org/10.1088/1748-3190/ae3c72">A coupled framework for modeling fish schooling</a>
+            <p>将自驱动粒子模型中的邻居互动与流体计算耦合，在同一模型中描述鱼群行为和尾迹。</p>
+          </li>
+          <li>
+            <small>2025 · Journal of Fluid Mechanics</small>
+            <a href="https://doi.org/10.1017/jfm.2025.216">A hybrid numerical model for the collective motion of fish groups</a>
+            <p>用混合数值模型比较紧密成群、稀疏成群和环游等集体模式，并评估不同模式的推进能耗。</p>
+          </li>
+          <li>
+            <small>2023 · Physical Review E</small>
+            <a href="https://doi.org/10.1103/PhysRevE.108.054603">Energetic benefits in coordinated circular swimming motion of two swimmers</a>
+            <p>把环游简化为两个游动体的协调运动，用数值模拟比较相对位置和协调方式对能耗的影响。</p>
+          </li>
+        </ul>
+        <p><a href="publications.html#fish-schools">在成果页查看此方向</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>DENG LAB</span></a>
+    <p>Flow · Structure · Intelligence</p>
+    <p>© <span id="year"></span> Deng Lab · Zhejiang University</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

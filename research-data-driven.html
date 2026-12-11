@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="数据驱动流动建模的研究问题、方法和相关论文。" />
+  <meta name="theme-color" content="#090b0c" />
+  <title>数据驱动流动建模 · Deng Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="research.css?v=paper-figures" />
+  <link rel="stylesheet" href="lab-content.css" />
+</head>
+<body class="inner-page research-page">
+  <a class="skip-link" href="#main">跳至正文</a>
+  <header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="邓见课题组首页">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>DENG LAB</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">菜单</button>
+    <nav id="nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="research.html" aria-current="page">研究</a>
+      <a href="publications.html">成果</a>
+      <a href="people.html">团队</a>
+      <a href="activities.html">活动</a>
+      <a href="join.html">加入我们</a>
+    </nav>
+    <a class="header-link" href="https://www.researchgate.net/profile/Jian-Deng-18" target="_blank" rel="noreferrer">ResearchGate</a>
+  </header>
+
+  <main id="main">
+    <div class="topic-toolbar"><nav class="page-links" aria-label="研究方向"><a href="research.html">全部研究方向</a><a href="research-stratified-flow.html">分层流</a><a href="research-propulsion.html">拍翼</a><a href="research-fluid-structure.html">流固耦合与稳定性</a><a href="research-cavitation.html">空化与多相流</a><a href="research-fish-schools.html">鱼群集体游动</a></nav></div>
+    <section class="topic" id="data-driven" aria-labelledby="data-driven-title">
+      <div class="topic-primary">
+        <p class="section-kicker">从流场数据到模型和控制</p>
+        <h1 id="data-driven-title">数据驱动流动建模</h1>
+        <h3>研究问题</h3>
+        <p>分离流有回流区和脱落涡，传统湍流模型可能高估或低估分离区尺度，而高保真模拟的成本较高。我们研究如何利用已有流场数据改进平均流预测，以及如何从随时间更新的观测中识别对流动控制有用的模态。</p>
+        <h3>研究方法</h3>
+        <p>在湍流建模中，利用直接数值模拟数据训练神经网络，修正 RANS 模型的湍流闭合项，再把修正后的闭合项放回流动求解器，检验平均速度和再附着位置是否更准确。在主动控制中，用少量尾迹速度探针更新低阶模型，再根据模型调整圆柱表面的吹吸射流。带运动边界的研究则把流体方程和边界条件纳入神经网络训练。</p>
+        </div>
+      <figure class="topic-figure">
+        <a href="assets/research/rans.webp" target="_blank" rel="noopener" aria-label="查看数据驱动流动建模原图"><img src="assets/research/rans.webp" alt="分离流中的速度等值图与流线对比" loading="lazy" /></a>
+        <figcaption><a href="https://doi.org/10.3389/fphy.2024.1347657">Chen 与 Deng（2024），图 14</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+      </figure>
+      <section class="research-cases" aria-labelledby="research-cases">
+        <h2 id="research-cases">研究案例</h2>
+        <p>两项工作分别用数据改进湍流预测，并根据实时尾流观测实施闭环控制。</p>
+        <nav class="page-links" aria-label="研究案例导航"><a href="#case-1">用高保真数据修正湍流模型</a><a href="#case-2">用尾流测点闭环控流</a></nav>
+        <article class="research-case" aria-labelledby="case-1">
+          <div class="case-text">
+            <h3 id="case-1">用高保真数据修正湍流模型</h3>
+            <a class="case-reference" href="https://doi.org/10.3389/fphy.2024.1347657">Chen 与 Deng · Frontiers in Physics · 2024</a>
+            <p>以周期丘陵流动为算例，研究将高保真数据用于学习雷诺平均模型中的封闭修正，并用不同于训练条件的丘坡几何检验修正模型。</p>
+            <p>研究比较了基准解和修正解的速度剖面以及分离区预测。图中展示的是独立测试几何上的剖面与误差，可以看出修正对哪些位置帮助较大。</p>
+          </div>
+          <figure class="case-figure"><a href="assets/research/rans-mean-velocity.webp" target="_blank" rel="noopener"><img src="assets/research/rans-mean-velocity.webp" width="1301" height="1351" loading="lazy" alt="周期丘陵流动的平均速度剖面，对比 DNS、基准 RANS 和数据修正"></a><figcaption>周期丘陵流动的平均速度剖面，对比 DNS、基准 RANS 和数据修正。<a href="https://www.frontiersin.org/journals/physics/articles/10.3389/fphy.2024.1347657/full#F10">Chen 与 Deng（2024），图 10</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+        </article>
+        <article class="research-case" aria-labelledby="case-2">
+          <div class="case-text">
+            <h3 id="case-2">用尾流测点闭环控流</h3>
+            <a class="case-reference" href="https://doi.org/10.1017/jfm.2024.738">Li 与 Deng · Journal of Fluid Mechanics · 2024</a>
+            <p>研究在双壁通道中模拟雷诺数为 100 的圆柱绕流。控制器读取尾流的流向速度采样，通过在线动态模态分解更新降阶模型，再计算成对合成射流的控制输入。</p>
+            <p>形成闭环后，尾流测点持续提供反馈。该算例的平均阻力降低，流体力波动也随之减弱。</p>
+          </div>
+          <figure class="case-figure"><a href="assets/research/cylinder-wake-control.webp" target="_blank" rel="noopener" aria-label="放大查看：圆柱尾流闭环控制汇总图，含探针位置、升阻力曲线和流场"><img src="assets/research/cylinder-wake-control.webp" width="1940" height="953" loading="lazy" alt="圆柱尾流闭环控制汇总图，含探针位置、升阻力曲线和流场"></a><figcaption>圆柱尾流闭环控制汇总图，含探针位置、升阻力曲线和流场。<a href="https://doi.org/10.1017/jfm.2024.738">Li 与 Deng（2024）研究配图</a></figcaption></figure>
+        </article>
+      </section>
+      <div class="topic-papers paper-list">
+        <h2>相关论文</h2>
+        <p>按三个任务阅读：改进湍流模型、根据尾迹更新反馈控制、用物理约束求解或重建流场。</p>
+        <ul>
+          <li>
+            <small>2024 · Frontiers in Physics</small>
+            <a href="https://doi.org/10.3389/fphy.2024.1347657">Data-driven RANS closures for improving mean field calculation of separated flows</a>
+            <p>用高保真数据学习雷诺平均湍流闭合，并在周期山丘的分离流中检验平均流场预测。</p>
+          </li>
+          <li>
+            <small>2024 · Journal of Fluid Mechanics</small>
+            <a href="https://doi.org/10.1017/jfm.2024.738">Active control of the flow past a circular cylinder using online dynamic mode decomposition</a>
+            <p>用在线动态模态分解更新圆柱尾迹的简化模型，作为反馈抑制涡脱落的依据。</p>
+          </li>
+          <li>
+            <small>2024 · Physics of Fluids</small>
+            <a href="https://doi.org/10.1063/5.0186809">Physics-informed neural networks for unsteady incompressible flows with time-dependent moving boundaries</a>
+            <p>将随时间运动的边界纳入物理信息神经网络，处理带运动固壁的非定常不可压缩流动。</p>
+          </li>
+        </ul>
+        <p><a href="publications.html#data-driven">在成果页查看此方向</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>DENG LAB</span></a>
+    <p>Flow · Structure · Intelligence</p>
+    <p>© <span id="year"></span> Deng Lab · Zhejiang University</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

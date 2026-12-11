@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="流固耦合与稳定性的研究问题、方法和相关论文。" />
+  <meta name="theme-color" content="#090b0c" />
+  <title>流固耦合与稳定性 · Deng Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="research.css?v=paper-figures" />
+  <link rel="stylesheet" href="lab-content.css" />
+</head>
+<body class="inner-page research-page">
+  <a class="skip-link" href="#main">跳至正文</a>
+  <header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="邓见课题组首页">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>DENG LAB</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">菜单</button>
+    <nav id="nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="research.html" aria-current="page">研究</a>
+      <a href="publications.html">成果</a>
+      <a href="people.html">团队</a>
+      <a href="activities.html">活动</a>
+      <a href="join.html">加入我们</a>
+    </nav>
+    <a class="header-link" href="https://www.researchgate.net/profile/Jian-Deng-18" target="_blank" rel="noreferrer">ResearchGate</a>
+  </header>
+
+  <main id="main">
+    <div class="topic-toolbar"><nav class="page-links" aria-label="研究方向"><a href="research.html">全部研究方向</a><a href="research-stratified-flow.html">分层流</a><a href="research-propulsion.html">拍翼</a><a href="research-data-driven.html">数据驱动流动建模</a><a href="research-cavitation.html">空化与多相流</a><a href="research-fish-schools.html">鱼群集体游动</a></nav></div>
+    <section class="topic" id="fluid-structure" aria-labelledby="fluid-structure-title">
+      <div class="topic-primary">
+        <p class="section-kicker">柔性体变形与尾迹失稳</p>
+        <h1 id="fluid-structure-title">流固耦合与稳定性</h1>
+        <h3>研究问题</h3>
+        <p>流体作用会使柔性结构弯曲，结构变形又会改变附近流动。课题组研究液滴撞击柔性细丝后出现的屈曲和回弹，以及液滴在什么条件下留在细丝上、在什么条件下脱落。另一类问题是圆柱振动与密度分层如何改变尾迹的对称性。</p>
+        <h3>研究方法</h3>
+        <p>液滴撞击实验记录细丝的弯曲与回弹过程，并改变细丝长度、液滴直径和下落高度，画出液滴附着和脱落的工况区间。对于周期振动圆柱，则结合二维数值模拟、Floquet 稳定性分析和动态模态分解，辨认尾迹何时失去对称性，以及哪些流动结构参与了转变。</p>
+        </div>
+      <figure class="topic-figure">
+        <a href="assets/research/filament.png" target="_blank" rel="noopener" aria-label="查看流固耦合与稳定性原图"><img src="assets/research/filament.png" alt="液滴撞击柔性细丝后的变形轨迹和实验图像" loading="lazy" /></a>
+        <figcaption><a href="https://doi.org/10.1103/PhysRevResearch.6.043003">Lu 等（2024），图 3</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+      </figure>
+      <section class="research-cases" aria-labelledby="research-cases">
+        <h2 id="research-cases">研究案例</h2>
+        <p>柔性结构会随来流或冲击改变形状。结构的变形也会反过来改变周围流体的运动。</p>
+        <nav class="page-links" aria-label="研究案例导航"><a href="#case-1">均匀流也能打破对称性</a><a href="#case-2">液滴撞击如何触发屈曲</a><a href="#case-3">屈曲后的能量如何转移</a></nav>
+        <article class="research-case" aria-labelledby="case-1">
+          <div class="case-text">
+            <h3 id="case-1">均匀流也能打破对称性</h3>
+            <a class="case-reference" href="https://doi.org/10.1103/PhysRevLett.126.124501">Deng 等 · Physical Review Letters · 2021</a>
+            <p>研究在均匀的低雷诺数流动中置入沿横向周期排列、端部夹持的柔性细丝。计算同时求解细丝的弹性变形和流体的黏性作用。</p>
+            <p>相邻细丝通过周围的流场相互影响，即使装置与来流起初具有对称性，形变仍可打破它。细丝群的响应需要考虑相邻结构改变后的流场。</p>
+          </div>
+          <figure class="case-figure"><a href="assets/research/stokes-filament-flow.webp" target="_blank" rel="noopener" aria-label="放大查看：柔性细丝附近的流动结构"><img src="assets/research/stokes-filament-flow.webp" width="329" height="227" loading="lazy" alt="柔性细丝附近的流动结构"></a><figcaption>柔性细丝附近的流动结构。<a href="https://doi.org/10.1103/PhysRevLett.126.124501">Deng 等（2021）</a></figcaption></figure>
+        </article>
+        <article class="research-case" aria-labelledby="case-2">
+          <div class="case-text">
+            <h3 id="case-2">液滴撞击如何触发屈曲</h3>
+            <a class="case-reference" href="https://doi.org/10.1103/PhysRevLett.131.184002">Lu 等 · Physical Review Letters · 2023</a>
+            <p>液滴沿夹持细丝的轴向落下。研究结合高速成像与理论模型，改变液滴释放高度和细丝长度，比较冲击后出现的弯曲形态。</p>
+            <p>不同的撞击条件对应不同的屈曲模式。研究把这些结果整理成以释放高度和细丝长度为变量的相图，可据此查找各形态出现的条件。</p>
+          </div>
+          <figure class="case-figure"><a href="assets/research/droplet-filament-buckling.webp" target="_blank" rel="noopener" aria-label="放大查看：液滴撞击下的两组细丝屈曲形态"><img src="assets/research/droplet-filament-buckling.webp" width="512" height="665" loading="lazy" alt="液滴撞击下的两组细丝屈曲形态"></a><figcaption>液滴撞击下的两组细丝屈曲形态。<a href="https://doi.org/10.1103/PhysRevLett.131.184002">Lu 等（2023）</a></figcaption></figure>
+        </article>
+        <article class="research-case" aria-labelledby="case-3">
+          <div class="case-text">
+            <h3 id="case-3">屈曲后的能量如何转移</h3>
+            <a class="case-reference" href="https://doi.org/10.1103/PhysRevResearch.6.043003">Lu 等 · Physical Review Research · 2024</a>
+            <p>后续工作改变细丝长度、直径和液滴释放高度，跟踪液滴铺展、细丝反弹和两者之间液桥的演化。</p>
+            <p>细丝在撞击时储存弹性能，回弹后把其中一部分传回流体。实验记录到液桥在运动反向之后破裂，并用相图和柯西数比较不同工况。</p>
+          </div>
+          <figure class="case-figure"><a href="assets/research/filament-displacement.webp" target="_blank" rel="noopener"><img src="assets/research/filament-displacement.webp" width="1055" height="1640" loading="lazy" alt="液滴撞击后的细丝端部位移与弯折角"></a><figcaption>液滴撞击后的细丝端部位移与弯折角。<a href="https://doi.org/10.1103/PhysRevResearch.6.043003">Lu、Mao、Brandt 与 Deng，Droplet detachment from a vertical filament with one end clamped，Phys. Rev. Research 6, 043003（2024），图 4</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+        </article>
+      </section>
+      <div class="topic-papers paper-list">
+        <h2>相关论文</h2>
+        <p>从柔性细丝的自发偏转和撞击屈曲入手，再看液滴如何脱离，以及密度分层怎样改变绕流阻力。</p>
+        <ul>
+          <li>
+            <small>2024 · Physical Review Research</small>
+            <a href="https://doi.org/10.1103/PhysRevResearch.6.043003">Droplet detachment from a vertical filament with one end clamped</a>
+            <p>跟踪液滴撞击后的能量转化与细丝形态演变，估算液滴脱离的临界下落高度。</p>
+          </li>
+          <li>
+            <small>2023 · Physical Review Letters</small>
+            <a href="https://doi.org/10.1103/PhysRevLett.131.184002">Dynamic Buckling of a Filament Impacted by a Falling Droplet</a>
+            <p>以细丝长度和液滴下落高度为变量，通过实验和理论比较不同的动态屈曲形态。</p>
+          </li>
+          <li>
+            <small>2022 · Physics of Fluids</small>
+            <a href="https://doi.org/10.1063/5.0087317">Drag force on a circular cylinder in stratified flow: A two-dimensional numerical study</a>
+            <p>用二维模拟比较均匀来流和含密度跃层来流中的圆柱阻力，考察雷诺数和内弗劳德数的影响。</p>
+          </li>
+          <li>
+            <small>2021 · Physical Review Letters</small>
+            <a href="https://doi.org/10.1103/PhysRevLett.126.124501">Symmetry Breaking of Tail-Clamped Filaments in Stokes Flow</a>
+            <p>用周期排列的尾端夹持柔性细丝，研究斯托克斯流中平衡形态的对称性破缺。</p>
+          </li>
+        </ul>
+        <p><a href="publications.html#fluid-structure">在成果页查看此方向</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>DENG LAB</span></a>
+    <p>Flow · Structure · Intelligence</p>
+    <p>© <span id="year"></span> Deng Lab · Zhejiang University</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
