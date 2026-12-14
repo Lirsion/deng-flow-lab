@@ -10,10 +10,14 @@
     sections, imageSrc,
     register(key, spec) { sections.set(key,spec); },
     apply(doc, page, records) {
+      if (page === 'publications.html') this.capturePaperLinks?.(doc);
+      this.prepareResearch?.(doc, page, records);
       for (const [key, spec] of sections) {
         if (!spec.pages.includes(page) || !records[key]?.length) continue;
         spec.apply(doc, page, records[key]);
       }
+      if (page === 'publications.html') this.refreshPaperLinks?.(doc, records);
+      this.finishResearch?.(doc, page, records);
     }
   };
 })();
@@ -275,6 +279,77 @@
   ].map(([value, label]) => ({value, label}));
   const topicNames = new Map(topics.map(t => [t.value, t.label]));
 
+  const cms=window.GroupCMS;
+  const other=topics.find(t=>t.value==='other');
+  const relatedOptions=[{value:'',label:'无'},...topics];
+  cms.setPaperOptions = rows => {
+    topics.splice(0,topics.length,...rows.filter(t=>!t._deleted).map(t=>({value:t.id,label:t.title})),other);
+    relatedOptions.splice(1,relatedOptions.length-1,...topics);
+    topicNames.clear();
+    for (const {value,label} of topics) topicNames.set(value,label);
+  };
+  function classification(row){
+    const second=topicNames.has(row.related)?row.related:'';
+    const topic=topicNames.has(row.topic)?row.topic:(second||'other');
+    return {topic,related:second===topic?'':second};
+  }
+  // Retain the original editorial link text for unchanged cross-references.
+  // For new or changed references the DOI identifies the paper, even after edits.
+  const initialLinks=new WeakMap();
+  cms.capturePaperLinks=doc=>{
+    const links=new Map();
+    for(const a of doc.querySelectorAll('#bibliography-list .paper-cross')){
+      const li=a.closest('li'),id=a.hash.slice(1);
+      const doi=normalizeDoi(li.querySelector('a').getAttribute('href')).toLowerCase();
+      links.set(id,{id,doi,link:a.cloneNode(true)});
+    }
+    initialLinks.set(doc,links);
+  };
+  cms.refreshPaperLinks=(doc,records)=>{
+    if(!records.topics?.length&&!records.cross?.length&&!records.papers?.length)return;
+    const select=doc.querySelector('#bibliography-filters [name="topic"]');
+    if(select){
+      const current=select.value||doc.location.hash.slice(1);
+      select.replaceChildren(...[{value:'',label:'全部主题'},...topics].map(({label,value})=>{
+        const opt=doc.createElement('option');opt.value=value;opt.textContent=label;return opt;
+      }));
+      select.value=topicNames.has(current)?current:'';
+    }
+    const links=initialLinks.get(doc)||new Map();
+    const arrow=[...links.values()][0]?.link.querySelector('svg');
+    for(const row of records.cross||[]){
+      if(row._deleted){links.delete(row.id);continue}
+      const doi=/^https?:\/\/(?:dx\.)?doi\.org\//i.test(row.url)?normalizeDoi(row.url).toLowerCase():'';
+      links.set(row.id,{...row,doi});
+    }
+    const byDoi=new Map();
+    for(const row of links.values()){
+      const [left,right]=cms.baseCrossTopics[row.id]||[];
+      if(!row.doi||!topicNames.has(row.topic||left)||!topicNames.has(row.related||right))continue;
+      if(!byDoi.has(row.doi))byDoi.set(row.doi,[]);
+      byDoi.get(row.doi).push(row);
+    }
+    for(const li of doc.querySelectorAll('#bibliography-list > li')){
+      const {topic,related}=classification(li.dataset);
+      li.dataset.topic=topic;
+      if(related)li.dataset.related=related;else delete li.dataset.related;
+      const meta=li.querySelector('small'),parts=meta.textContent.split(' · ');
+      parts[parts.length-1]=[topicNames.get(topic),topicNames.get(related)].filter(Boolean).join(' / ');
+      meta.textContent=parts.join(' · ');
+      for(const old of li.querySelectorAll('.paper-cross'))old.remove();
+      const doi=normalizeDoi(li.querySelector('a').getAttribute('href')).toLowerCase();
+      for(const ref of byDoi.get(doi)||[]){
+        if(ref.link){li.append(ref.link.cloneNode(true));continue}
+        const a=doc.createElement('a');
+        a.className='paper-cross';
+        a.href='research.html#'+cms.crossAnchor(ref.id);
+        a.textContent='交叉研究 · '+ref.title+' ';
+        if(arrow)a.append(arrow.cloneNode(true));
+        li.append(a);
+      }
+    }
+  };
+
   function normalizeDoi(value) {
     let doi = String(value || '').trim().replace(/^doi\s*[:：]\s*/i, '');
     if (/^(?:https?:\/\/)?(?:dx\.)?doi\.org\//i.test(doi)) {
@@ -348,6 +423,33 @@
     }));
   }
 
+  // Keep original editorial summaries, and merge papers reassigned in the editor.
+  cms.refreshTopicPapers = (doc, id, items=[]) => {
+    const section=doc.querySelector('.topic-papers'),list=section?.querySelector('ul');
+    if(!id || !list)return;
+    const existing=new Map(Array.from(list.children,li=>[key(li),li]));
+    for(const item of items){
+      const old=existing.get(item.id),{topic,related}=classification(item);
+      if(item._deleted || (id!==topic && id!==related)){old?.remove();continue}
+      const doi=normalizeDoi(item.doi);
+      if(!doi)continue;
+      const li=doc.createElement('li'),journal=doc.createElement('small'),a=doc.createElement('a');
+      journal.textContent=item.year+' · '+item.journal;
+      a.href='https://doi.org/'+doi.split('/').map(encodeURIComponent).join('/');
+      a.textContent=item.title;
+      const p=old?.querySelector('p') || doc.createElement('p');
+      if(!p.textContent)p.textContent=item.authors;
+      li.append(journal,a,p);
+      if(old)old.replaceWith(li);else list.append(li);
+    }
+    if(items.length){
+      const year=li=>Number(li.querySelector('small')?.textContent.slice(0,4))||0;
+      list.replaceChildren(...Array.from(list.children).sort((a,b)=>year(b)-year(a)));
+    }
+    section.hidden=!list.childElementCount && id.startsWith('new-');
+    for(const jump of doc.querySelectorAll('main a[href="#papers"]'))jump.hidden=section.hidden;
+  };
+
   function apply(doc, page, items) {
     const home = page === 'index.html';
     if (!home && page !== 'publications.html') return;
@@ -361,7 +463,8 @@
       if (text != null) node.textContent = text;
       return node;
     }
-    for (const r of items) {
+    for (const item of items) {
+      const r={...item,...classification(item)};
       const previous = old.get(r.id);
       if (r._deleted) { previous?.remove(); continue; }
       const doi = normalizeDoi(r.doi);
@@ -426,7 +529,7 @@
       {key:'journal', label:'期刊', type:'text', required:true},
       {key:'year', label:'发表年份', type:'text', required:true, placeholder:'2026'},
       {key:'topic', label:'研究方向', type:'select', required:true, options: topics},
-      {key:'related', label:'交叉方向', type:'select', options: [{value:'',label:'无'}, ...topics]}
+      {key:'related', label:'交叉方向', type:'select', options: relatedOptions}
     ]
   });
 })();
@@ -440,10 +543,33 @@
     ['fluid-structure', '流固耦合与稳定性'], ['data-driven', '数据驱动流动建模'],
     ['cavitation', '空化与多相流'], ['fish-schools', '鱼群集体游动']
   ]);
-  const route = id => 'research-' + id + '.html';
+  const newId = /^new-[a-zA-Z0-9_-]{1,96}$/;
+  const route = cms.topicRoute = id => names.has(id) ? 'research-' + id + '.html'
+    : newId.test(id) ? overview + '?topic=' + id : overview;
+  const crossAnchor = cms.crossAnchor = id => newId.test(id) ? 'cross-' + id : id;
+  const pairs = cms.baseCrossTopics = {
+    'cross-layers': ['propulsion', 'stratified-flow'],
+    'cross-school': ['fish-schools', 'data-driven'],
+    'cross-wake': ['propulsion', 'fluid-structure'],
+    'cross-bubble': ['cavitation', 'fluid-structure']
+  };
+  const crossTitles = ['密度分层对拍翼推进效率的影响','鱼群游动中的行为规则与摆尾控制',
+    '升沉翼尾迹的三维失稳','气泡对涡环转捩的影响'];
+  const states = new WeakMap();
+  let activeNames = new Map(names);
   const pages = [...names.keys()].map(route);
   const pageTopic = page => [...names.keys()].find(id => page === route(id));
   const options = [...names].map(([value, label]) => ({value, label}));
+  cms.setTopicOptions = rows => {
+    activeNames = new Map(rows.filter(r => !r._deleted && (names.has(r.id) || newId.test(r.id)) && str(r.title))
+      .map(r => [r.id,str(r.title)]));
+    options.splice(0,options.length,...[...activeNames].map(([value,label]) => ({value,label})));
+    const first = options[0]?.value || '';
+    const cases = cms.sections.get('cases'), cross = cms.sections.get('cross');
+    if (cases) cases.defaults.topic = first;
+    if (cross) Object.assign(cross.defaults,{topic:first, related:options[1]?.value || ''});
+    cms.setPaperOptions?.(rows);
+  };
   const field = (key, label, type = 'text', required = false) => ({key, label, type, required});
   const all = (node, selector) => Array.from(node.querySelectorAll(selector));
   const str = v => typeof v === 'string' ? v.trim() : '';
@@ -458,6 +584,26 @@
     if (cls) el.className = cls;
     if (value) put(el, value);
     return el;
+  }
+  function link(doc, destination, label, cls) {
+    const a = element(doc,'a',cls,label);
+    a.setAttribute('href',destination);
+    return a;
+  }
+  function heading(doc, tag, value, id) {
+    const h = element(doc,tag,'',value);
+    h.id = id;
+    return h;
+  }
+  function empty(doc, container, message, yes) {
+    if (!container) return;
+    container.querySelector(':scope > .cms-empty')?.remove();
+    if (yes) {
+      const node = element(doc,'p','cms-empty',message);
+      node.style.paddingBlock = '1.8rem';
+      node.style.gridColumn = '1 / -1';
+      container.append(node);
+    }
   }
   function safeUrl(raw) {
     const s = str(raw);
@@ -560,15 +706,109 @@
     }
   }
   function topicFromLink(link) {
-    return pageTopic(href(link).split(/[?#]/)[0]);
+    const [file,search] = href(link).split('#')[0].split('?');
+    return file === overview ? new URLSearchParams(search).get('topic') : pageTopic(file);
   }
-  function changeTopic(doc, page, row) {
-    const id = row.id, title = str(row.title);
-    if (!names.has(id) || row._deleted || !title) return;
-    for (const a of all(doc, '.topic-index a, .picker a, .x-links a')) {
-      if (href(a) === '#' + id || topicFromLink(a) === id) put(a.querySelector('span') || a, title);
+  function readState(doc, page, records) {
+    // Only approved edits are shipped to public pages. The built-in topics and
+    // intersections therefore remain the baseline when a category has no edits.
+    const topics = new Map([...names].map(([id,title]) => [id,{id,title}]));
+    for (const r of records.topics || []) {
+      if (typeof r.id !== 'string' || (!names.has(r.id) && !newId.test(r.id))) continue;
+      if (r._deleted) topics.delete(r.id);
+      else if (str(r.title)) topics.set(r.id,r);
     }
-    if (page === route(id)) {
+    const cross = new Map(Object.entries(pairs).map(([id,[topic,related]],i) =>
+      [id,{id,topic,related,title:crossTitles[i]}]));
+    for (const r of records.cross || []) {
+      if (typeof r.id !== 'string' || (!Object.hasOwn(pairs,r.id) && !newId.test(r.id))) continue;
+      if (r._deleted) cross.delete(r.id);
+      else cross.set(r.id,{...cross.get(r.id),...r,topic:str(r.topic)||pairs[r.id]?.[0],
+        related:str(r.related)||pairs[r.id]?.[1]});
+    }
+    for (const [id,r] of cross) {
+      if (!str(r.title) || !topics.has(r.topic) || !topics.has(r.related) || r.topic === r.related) cross.delete(id);
+    }
+    const address = new URL(doc.URL || 'about:blank');
+    const params = page.includes('?') ? new URLSearchParams(page.split('?')[1].split('#')[0]) : address.searchParams;
+    const file = page.split(/[?#]/)[0];
+    const requested = file === overview ? params.get('topic') : pageTopic(file);
+    return {topics,cross,file,requested,preview:params.get('jg-preview') === '1',
+      version:params.get('v'),arrow:doc.querySelector('main .arrow')?.cloneNode(true)};
+  }
+  function buildTopic(doc, row, state) {
+    const main = doc.querySelector('main');
+    const legacyTabs = !!main.querySelector('.switcher');
+    const wrap = element(doc,'div','wrap topic');
+    const bar = element(doc,'div','topic-toolbar');
+    bar.append(link(doc,overview+'#directions','‹  全部研究方向'));
+    wrap.append(bar);
+    main.replaceChildren(wrap);
+    // A previously loaded group.js holds the old tab links in a closure. Its
+    // hashchange handler still resolves their targets, even on a detail page.
+    if (legacyTabs) {
+      const placeholders = element(doc,'div');
+      placeholders.hidden = true;
+      for (const id of ['directions','cross','cases']) placeholders.append(heading(doc,'div','',id));
+      main.append(placeholders);
+    }
+    if (!row) {
+      const box = element(doc,'section','topic-primary');
+      box.style.paddingBlock = '3rem';
+      box.append(element(doc,'h1','','该研究方向已下线'),link(doc,overview,'返回研究方向','sub-link'));
+      wrap.append(box);
+      put(doc.querySelector('title'),"研究方向已下线 · Jian's Group");
+      doc.querySelector('meta[name="description"]')?.setAttribute('content','该研究方向已下线。');
+      return;
+    }
+    const picker = element(doc,'details','picker');
+    picker.append(element(doc,'summary','','切换方向'),element(doc,'div'));
+    bar.append(picker);
+    const start = element(doc,'section','topic-start');
+    start.id = row.id;
+    start.setAttribute('aria-labelledby',row.id+'-title');
+    const intro = element(doc,'div','topic-primary');
+    const nav = element(doc,'nav','topic-links');
+    nav.setAttribute('aria-label','本页导航');
+    nav.append(link(doc,'#research-cases','研究案例'),link(doc,'#connections','交叉研究'),link(doc,'#papers','相关论文'));
+    intro.append(heading(doc,'h1',row.title,row.id+'-title'),element(doc,'p','',row.problem||row.lead),
+      element(doc,'p','',row.methods),nav);
+    const fig = element(doc,'figure','topic-figure');
+    start.append(intro,fig);
+    const cases = element(doc,'section','research-cases');
+    cases.setAttribute('aria-labelledby','research-cases');
+    const title = element(doc,'div','section-bar');
+    title.append(heading(doc,'h2','研究案例','research-cases'),link(doc,'#papers','相关论文 ↓','sub-link'));
+    const caseNav = element(doc,'nav','case-nav');
+    caseNav.setAttribute('aria-label','研究案例导航');
+    cases.append(title,caseNav);
+    const connections = element(doc,'section','cross-detail');
+    connections.id = 'connections';
+    connections.append(element(doc,'h2','','交叉研究'));
+    const papers = element(doc,'section','topic-papers paper-list');
+    const more = element(doc,'p');
+    more.append(link(doc,'publications.html#'+row.id,'查看该方向全部论文'));
+    if (state.arrow) more.firstChild.append(state.arrow.cloneNode(true));
+    papers.append(heading(doc,'h2','相关论文','papers'),element(doc,'ul'),more);
+    wrap.append(start,cases,connections,papers);
+  }
+  function createField(doc, row) {
+    const entry = element(doc,'article','field');
+    entry.id = row.id;
+    const copy = element(doc,'div','field-copy');
+    const h = element(doc,'h2');
+    const en = element(doc,'small');
+    en.lang='en';
+    h.append(link(doc,route(row.id),row.title),en);
+    const links = element(doc,'div','field-end');
+    links.append(link(doc,route(row.id),'方向详情'),link(doc,'publications.html#'+row.id,'相关论文'));
+    copy.append(h,element(doc,'p'),element(doc,'ul','paper-links'),links);
+    entry.append(element(doc,'figure','research-figure'),copy);
+    return entry;
+  }
+  function changeTopic(doc, state, row) {
+    const {id} = row, title = str(row.title);
+    if (state.requested === id) {
       const primary = doc.querySelector('.topic-primary');
       if (!primary) return;
       if (str(row.en)) primary.dataset.cmsEn = str(row.en);
@@ -579,39 +819,95 @@
       put(second, row.methods);
       if (str(row.lead)) doc.querySelector('meta[name="description"]')?.setAttribute('content', str(row.lead));
       const fig = doc.querySelector('.topic-figure');
-      if (fig) updateFigure(fig, row);
-    }
-    if (page === overview) {
-      const entry = doc.getElementById(id);
-      if (!entry) return;
-      put(entry.querySelector('h2 a'), title);
-      put(entry.querySelector('h2 small'), row.en);
-      put(entry.querySelector('.field-copy > p'), row.lead);
-      const fig = entry.querySelector('.research-figure');
-      if (fig) updateFigure(fig, row, true);
-      for (const a of all(doc, '.cases-list a')) {
-        if (topicFromLink(a) !== id) continue;
-        const label = a.querySelector('span');
-        if (text(label) !== title) {
-          put(label, title);
-          a.parentElement.dataset.index += ' ' + title;
-        }
-      }
-      for (const a of all(doc, '.field-end a[href^="#cross-"]')) {
-        const group = doc.getElementById(href(a).slice(1));
-        if (group && id !== a.closest('.field')?.id && all(group,'.x-links a').some(l => topicFromLink(l) === id)
-            && title !== names.get(id)) put(a, title);
+      if (fig) {
+        updateFigure(fig, row);
+        primary.style.gridColumn = fig.hidden ? '1 / -1' : '';
       }
     }
-    if (title !== names.get(id)) {
-      for (const span of all(doc, '.peer > span')) {
-        const parts = text(span).split(' × ');
-        put(span, parts.map(part => part === names.get(id) ? title : part).join(' × '));
+    const fields = doc.querySelector('#directions.fields');
+    if (!fields) return;
+    let entry = doc.getElementById(id);
+    if (!entry) {
+      entry = createField(doc,row);
+      fields.append(entry);
+    }
+    put(entry.querySelector('h2 a'),title);
+    put(entry.querySelector('h2 small'),row.en);
+    put(entry.querySelector('.field-copy > p'),row.lead);
+    const fig = entry.querySelector('.research-figure');
+    if (fig) {
+      updateFigure(fig, row, names.has(id));
+      if (!fig.querySelector('img,svg,.stratified-schematic')) {
+        fig.hidden = true;
+        entry.querySelector('.field-copy').style.gridColumn = '1 / -1';
       }
     }
   }
+  function topicNavigation(doc,state) {
+    const atlas = doc.querySelector('.topic-index');
+    if (atlas) {
+      atlas.setAttribute('aria-label','研究方向');
+      const anchors = new Map(all(atlas,'a').map(a => [topicFromLink(a) || href(a).slice(1),a]));
+      atlas.replaceChildren();
+      for (const [id,row] of state.topics) {
+        const a = anchors.get(id) || link(doc,state.file === overview ? '#'+id : route(id));
+        if (!anchors.has(id) && row.image) {
+          const src = cms.imageSrc(row.image);
+          if (src) {
+            const img = element(doc,'img');
+            img.alt = '';
+            img.style.cssText = 'width:min(6.65rem,78%);aspect-ratio:128/66;object-fit:contain';
+            cms.setImage(img, src);
+            a.append(img);
+          }
+        }
+        if (!a.querySelector('span')) a.append(element(doc,'span'));
+        put(a.querySelector('span'),row.title);
+        a.style.overflowWrap = 'anywhere';
+        atlas.append(a);
+      }
+      empty(doc,atlas,'暂无研究方向。',!state.topics.size);
+    }
+    const picker = doc.querySelector('.picker > div');
+    if (picker) {
+      picker.replaceChildren();
+      for (const [id,row] of state.topics) {
+        if (id !== state.requested) picker.append(link(doc,route(id),row.title));
+      }
+      picker.parentElement.hidden = !picker.childElementCount;
+      picker.style.maxHeight = '65vh';
+      picker.style.overflowY = 'auto';
+    }
+    for (const entry of all(doc,'.field')) if (!state.topics.has(entry.id)) entry.remove();
+    for (const a of all(doc,'.cases-list a')) {
+      const row = state.topics.get(topicFromLink(a));
+      if (!row) { a.parentElement.remove(); continue; }
+      const label = a.querySelector('span');
+      if (text(label) !== row.title) {
+        const old = text(label);
+        put(label,row.title);
+        a.parentElement.dataset.index = a.parentElement.dataset.index.replaceAll(old,row.title);
+      }
+    }
+  }
+  cms.prepareResearch = (doc,page,records) => {
+    const state = readState(doc,page,records);
+    states.set(doc,state);
+    cms.setTopicOptions([...state.topics.values()]);
+    if (!doc.querySelector('main')) return;
+    if (state.requested != null) {
+      const row = state.topics.get(state.requested);
+      if (!row || state.file === overview) {
+        // Only newly created directions use query-based routing.
+        if (state.file === overview && row && names.has(row.id)) {
+          state.requested = null;
+        } else buildTopic(doc,row,state);
+      }
+    }
+    topicNavigation(doc,state);
+  };
   cms.register('topics', {
-    label: '研究方向', fixed: true, pages: [overview, 'index.html', ...pages], validate,
+    label: '研究方向', pages: [overview, 'index.html', ...pages], validate,
     title: r => r.title, subtitle: r => r.en, defaults: {},
     fields: [
       field('title', '方向名称', 'text', true), field('en', '英文名称', 'text', true),
@@ -620,7 +916,7 @@
       field('methods', '方向专页第二段', 'textarea', true), ...figureFields
     ],
     read(doc, page) {
-      const id = pageTopic(page), main = doc.querySelector('.topic-primary');
+      const id = pageTopic(page) || doc.querySelector('.topic-start')?.id, main = doc.querySelector('.topic-primary');
       if (!id || !main) return [];
       const [a,b] = all(main, ':scope > p');
       const english = {
@@ -629,16 +925,18 @@
         cavitation:'Cavitation & multiphase flow', 'fish-schools':'Collective swimming'
       };
       return [{
-        id, title: text(main.querySelector('h1')), en: main.dataset.cmsEn || english[id],
+        id, title: text(main.querySelector('h1')), en: main.dataset.cmsEn || english[id] || '',
         lead: attr(doc.querySelector('meta[name="description"]'), 'content'),
         problem: text(a), methods: text(b), ...readFigure(doc.querySelector('.topic-figure'))
       }];
     },
-    apply(doc, page, items) { for (const row of items) changeTopic(doc, page, row); }
+    apply(doc, page, items) {
+      const state = states.get(doc) || readState(doc,page,{topics:items});
+      for (const row of items) if (!row._deleted && state.topics.has(row.id)) changeTopic(doc,state,row);
+    }
   });
 
   // Existing anchors stay intact (the cavitation page deliberately starts with case-3).
-  const newId = /^new-[a-zA-Z0-9_-]{1,96}$/;
   function caseOrigin(id) {
     return [...names.keys()].find(topic => id.startsWith(topic + '-case-') && /^\d+$/.test(id.slice(topic.length + 6)));
   }
@@ -754,8 +1052,9 @@
       title,text(group.querySelector('h2 small')),li.dataset.cmsAliases].map(str).join(' ');
   }
   cms.register('cases', {
-    label: '研究案例', pages: [overview, ...pages], validate,
-    title: r => r.title, subtitle: r => [names.get(r.topic),r.byline].filter(Boolean).join(' · '),
+    label: '研究案例', pages: [overview, ...pages],
+    validate(row) { return activeNames.has(row.topic) ? validate(row) : '请选择有效的所属方向。'; },
+    title: r => r.title, subtitle: r => [activeNames.get(r.topic) || '方向已删除，请重新分配',r.byline].filter(Boolean).join(' · '),
     defaults: {topic: 'propulsion', title:'', intro:'', result:'', byline:'', url:'',
       image:'', alt:'', caption:'', credit:'', creditUrl:'', license:'', licenseUrl:''},
     fields: [
@@ -765,20 +1064,22 @@
       {...field('url','论文链接','url'),placeholder:'https://doi.org/…'}, ...figureFields
     ],
     read(doc, page) {
-      const topic = pageTopic(page);
+      const topic = pageTopic(page) || doc.querySelector('.topic-start')?.id;
       return topic ? all(doc,'.research-case').map(a => readCase(a,topic)).filter(r => r.id) : [];
     },
     apply(doc, page, items) {
-      const topic = pageTopic(page);
-      for (const row of items) {
+      const state = states.get(doc) || readState(doc,page,{});
+      const topic = state.requested;
+      for (const item of items) {
+        const row = state.topics.has(item.topic) ? item : {id:item.id,_deleted:true};
         if (typeof row.id !== 'string') continue;
         const origin = caseOrigin(row.id);
         if (!origin && !newId.test(row.id)) continue;
-        if (!row._deleted && (!names.has(row.topic) || !str(row.title))) continue;
+        if (!row._deleted && !str(row.title)) continue;
         const anchor = origin && origin === row.topic ? row.id.slice(origin.length + 1) : 'case-' + row.id;
         const dest = row._deleted ? '' : route(row.topic) + '#' + anchor;
         if (topic) changeDetail(doc,topic,row,anchor);
-        if (page === overview) changeIndex(doc,row,dest);
+        if (state.file === overview && topic == null) changeIndex(doc,row,dest);
         for (const a of all(doc, '.further, .intersection .field-end a[href*="#case-"]')) {
           if (linkId(a) !== row.id) continue;
           if (row._deleted) a.remove();
@@ -793,38 +1094,183 @@
       }
     }
   });
+  function crossId(elem) {
+    return elem.id.startsWith('cross-new-') ? elem.id.slice(6) : elem.id;
+  }
+  function createIntersection(doc, group, row) {
+    const el = element(doc,'article','intersection');
+    el.id = crossAnchor(row.id);
+    const body = element(doc,'div','x-text');
+    body.style.gridColumn = '1 / -1';
+    const links = element(doc,'div','field-end');
+    links.append(element(doc,'a'));
+    body.append(element(doc,'div','x-links'),element(doc,'h2'),element(doc,'p'),links);
+    el.append(body);
+    group.append(el);
+    return el;
+  }
+  function renderCross(doc,state) {
+    if (state.crossApplied) return;
+    state.crossApplied = true;
+    const {topics, cross, requested, arrow} = state;
+    const group = doc.querySelector('#cross .cross-grid');
+    const title = id => str(topics.get(id)?.title);
+    if (group) {
+      for (const article of all(group,'.intersection')) {
+        if (!cross.has(crossId(article))) article.remove();
+      }
+      for (const row of cross.values()) {
+        const el = doc.getElementById(crossAnchor(row.id)) || createIntersection(doc,group,row);
+        const links = el.querySelector('.x-links');
+        links.style.flexWrap = 'wrap';
+        links.replaceChildren(link(doc,route(row.topic),title(row.topic)),
+          element(doc,'b','','×'),link(doc,route(row.related),title(row.related)));
+        put(el.querySelector('h2'),row.title);
+        put(el.querySelector('.x-text > p'),row.description);
+        const source = el.querySelector('.field-end a:first-child');
+        if (source && typeof row.url === 'string') {
+          setLink(source,row.url,str(row.byline)+(safeUrl(row.url) ? ' ↗' : ''));
+        }
+        // Original cross-cards may link a case that has since changed direction.
+        for (const a of all(el,'.field-end a[href*="#case-"]')) {
+          if (![row.topic,row.related].includes(topicFromLink(a))) a.remove();
+        }
+      }
+      empty(doc,group,'暂无交叉研究。',!cross.size);
+    }
+    for (const entry of all(doc,'.field')) {
+      const footer = entry.querySelector('.field-end');
+      if (!footer) continue;
+      for (const old of all(footer,'span, a[href^="#cross-"]')) old.remove();
+      let count = 0;
+      for (const row of cross.values()) {
+        if (row.topic !== entry.id && row.related !== entry.id) continue;
+        if (!count++) footer.append(element(doc,'span','','交叉方向'));
+        const id = row.topic === entry.id ? row.related : row.topic;
+        const a = link(doc,'#'+crossAnchor(row.id),title(id));
+        a.title = row.title;
+        footer.append(a);
+      }
+    }
+    const peers = doc.querySelector('.cross-detail');
+    if (!peers || !topics.has(requested)) return;
+    const further = peers.querySelector('.further');
+    const linked = new Set();
+    peers.replaceChildren(element(doc,'h2','','交叉研究'));
+    for (const row of cross.values()) {
+      if (row.topic !== requested && row.related !== requested) continue;
+      const second = row.topic === requested ? row.related : row.topic;
+      linked.add(second);
+      const a = link(doc,overview+'#'+crossAnchor(row.id),'','peer');
+      a.append(element(doc,'span','',title(requested)+' × '+title(second)),
+        element(doc,'strong','',row.title));
+      if (arrow) a.append(arrow.cloneNode(true));
+      peers.append(a);
+    }
+    if (further && linked.has(topicFromLink(further))) peers.append(further);
+    peers.hidden = !linked.size;
+    const jump = doc.querySelector('.topic-links a[href="#connections"]');
+    if (jump) jump.hidden = !linked.size;
+  }
   cms.register('cross', {
-    label: '交叉研究', fixed: true, pages: [overview,...pages], validate,
-    title: r => r.title, subtitle: r => r.byline, defaults: {},
-    fields: [
+    label:'交叉研究', pages:[overview,...pages],
+    title:r => r.title,
+    subtitle:r => {
+      const [first,second] = pairs[r.id] || [];
+      return [activeNames.get(r.topic || first) || '方向已删除',activeNames.get(r.related || second) || '方向已删除'].join(' × ');
+    },
+    defaults:{topic:'propulsion',related:'stratified-flow',title:'',description:'',byline:'',url:''},
+    validate(row) {
+      if (!activeNames.has(row.topic) || !activeNames.has(row.related)) return '请选择两个有效的研究方向。';
+      if (row.topic === row.related) return '交叉研究须选择两个不同的方向。';
+      if (!str(row.byline) || !str(row.url)) return '请填写论文出处和论文链接。';
+      return validate(row);
+    },
+    fields:[
+      {...field('topic','第一研究方向','select',true), options},
+      {...field('related','第二研究方向','select',true), options},
       field('title','研究标题','text',true),field('description','研究简介','textarea',true),
       field('byline','论文出处','text',true),field('url','论文链接','url',true)
     ],
-    read(doc, page) {
+    read(doc,page) {
       if (page !== overview) return [];
-      return all(doc, '.intersection').map(el => {
+      return all(doc,'.intersection').map(el => {
         const ref = el.querySelector('.field-end a:first-child');
-        return {id:el.id,title:text(el.querySelector('h2')),description:text(el.querySelector('.x-text > p')),
-          byline:text(ref).replace(/\s*↗$/, ''),url:href(ref)};
+        const id = crossId(el);
+        const [topic,related] = all(el,'.x-links a').map(topicFromLink);
+        return {id, topic:topic || pairs[id]?.[0] || '', related:related || pairs[id]?.[1] || '',
+          title:text(el.querySelector('h2')), description:text(el.querySelector('.x-text > p')),
+          byline:text(ref).replace(/\s*↗$/,''), url:href(ref)};
       });
     },
-    apply(doc, page, items) {
-      for (const row of items) {
-        if (row._deleted || !str(row.title) || !/^cross-(layers|school|wake|bubble)$/.test(row.id)) continue;
-        const el = doc.getElementById(row.id);
-        if (page === overview && el?.matches('.intersection')) {
-          put(el.querySelector('h2'),row.title);
-          put(el.querySelector('.x-text > p'),row.description);
-          setLink(el.querySelector('.field-end a:first-child'),row.url,str(row.byline) + (safeUrl(row.url) ? ' ↗' : ''));
-        }
-        for (const a of all(doc,'.field .field-end a, .peer')) {
-          if (href(a).split('#')[1] !== row.id) continue;
-          if (a.matches('.peer')) put(a.querySelector('strong'),row.title);
-          else a.title = str(row.title);
-        }
-      }
+    apply(doc,page,items) {
+      renderCross(doc,states.get(doc)||readState(doc,page,{cross:items}));
     }
   });
+  function refreshSearch(doc,search) {
+    // Older public builds cache a fixed NodeList before the asynchronous
+    // update arrives. Only rebind a search box that has already been activated.
+    const old = search.querySelector('input'), status = search.querySelector('span');
+    if (search.hidden || !old || !status) return;
+    const input = old.cloneNode(true);
+    const focused = old === doc.activeElement;
+    old.replaceWith(input);
+    if (focused) input.focus({preventScroll:true});
+    function run() {
+      const words = input.value.toLowerCase().trim().split(/\s+/);
+      let count = 0;
+      for (const li of all(doc,'.cases-list li')) {
+        const source = (li.dataset.index || text(li)).toLowerCase();
+        li.hidden = !words.every(word => source.includes(word));
+        if (!li.hidden) ++count;
+      }
+      status.textContent = count ? '共 '+count+' 个案例' : '没有匹配的案例，请尝试其他关键词';
+    }
+    input.addEventListener('input',run);
+    run();
+  }
+  cms.finishResearch = (doc,page,records) => {
+    const state = states.get(doc) || readState(doc,page,records);
+    renderCross(doc,state);
+    cms.refreshTopicPapers?.(doc,state.requested,records.papers);
+    const fields = doc.querySelector('#directions.fields');
+    if (fields) {
+      empty(doc,fields,'暂无研究方向。',!state.topics.size);
+      for (const list of all(fields,'.paper-links')) list.hidden = !list.childElementCount;
+      const noCases = !doc.querySelector('.cases-list li');
+      empty(doc,doc.getElementById('cases'),'暂无研究案例。',noCases);
+      const search = doc.querySelector('.case-search');
+      if (search) {
+        search.style.display = noCases ? 'none' : '';
+        refreshSearch(doc,search);
+      }
+    }
+    const section = doc.querySelector('.research-cases');
+    if (section) {
+      const noCases = !section.querySelector('.research-case');
+      section.hidden = noCases;
+      const jump = doc.querySelector('.topic-links a[href="#research-cases"]');
+      if (jump) jump.hidden = noCases;
+    }
+    // Keep the query before the fragment. A local #anchor already preserves the current query.
+    if (state.preview || state.version) {
+      for (const a of all(doc,'main a[href]')) {
+        const original = href(a);
+        if (!/^(?:research(?:-[a-z-]+)?|publications)\.html(?:[?#]|$)/.test(original)) continue;
+        const [address,fragment] = original.split('#');
+        const [file,query] = address.split('?');
+        const params = new URLSearchParams(query);
+        if (state.version && !params.has('v')) params.set('v',state.version);
+        if (state.preview) params.set('jg-preview','1');
+        a.setAttribute('href',file+'?'+params.toString()+(fragment ? '#'+fragment : ''));
+      }
+    }
+    const hash = doc.defaultView?.location?.hash?.slice(1);
+    if (hash && (hash.includes('new-') || state.file === overview && state.requested != null)) {
+      const target = doc.getElementById(hash);
+      if (target) doc.defaultView.requestAnimationFrame(() => target.scrollIntoView?.({block:'start'}));
+    }
+  };
 })();
 
 (() => {
@@ -875,6 +1321,17 @@
     if (!object(data) || typeof data.revision!=='string' ||
       (data.revision!=='base' && !uuid.test(data.revision)) ||
       !object(data.records) || !object(data.versions)) return false;
+    // A removed topic is a valid historical reference in an archived case or paper.
+    // Validate the stored records first. prepareResearch limits navigation to active rows.
+    const topics=new Set(base.topics);
+    if(data.records.topics!==undefined){
+      if(!Array.isArray(data.records.topics)||data.records.topics.length>2000)return false;
+      for(const row of data.records.topics){
+        if(!object(row)||!validId('topics',row.id))return false;
+        topics.add(row.id);
+      }
+    }
+    cms.setTopicOptions([...topics].map(id=>({id,title:id})));
     for (const [key,v] of Object.entries(data.versions)) {
       const parts=key.split('/');
       if (parts.length!==2 || !validId(...parts) || typeof v!=='string' || !uuid.test(v)) return false;
@@ -884,6 +1341,9 @@
       if (!spec || !Array.isArray(rows) || rows.length>2000 || (data.revision==='base' && rows.length)) return false;
       const seen=new Set();
       for (const r of rows) {
+        if(section==='cross'&&object(r)&&!r._deleted&&Object.hasOwn(cms.baseCrossTopics,r.id)&&r.topic===undefined&&r.related===undefined){
+          [r.topic,r.related]=cms.baseCrossTopics[r.id];
+        }
         if (!validRow(section,spec,r) || seen.has(r.id)) return false;
         seen.add(r.id);
       }
@@ -894,7 +1354,7 @@
   function refreshSearch(records) {
     // catalogue.js exposes a lexical results array. Keep its search terms,
     // selected filters, focus, and pagination while replacing the search index.
-    if (page==='publications.html' && records.papers?.length &&
+    if (page==='publications.html' && (records.papers?.length||records.topics?.length||records.cross?.length) &&
         typeof renderCatalogue==='function' && typeof results!=='undefined' && Array.isArray(results)) {
       results.length=0;
       for (const element of document.querySelectorAll('#bibliography-list > li')) {
@@ -902,27 +1362,10 @@
       }
       renderCatalogue();
     }
-    // The original case filter captured its rows at page load. Query the
-    // updated list on input, including any new cases, after the original handler.
-    if (page==='research.html' && (records.cases?.length || records.topics?.length)) {
-      const field=document.querySelector('.case-search input'), label=document.querySelector('.case-search span');
-      if (!field || !label) return;
-      function filter() {
-        const terms=field.value.toLowerCase().trim().split(/\s+/);
-        let count=0;
-        for (const row of document.querySelectorAll('.cases-list [data-index]')) {
-          row.hidden=!terms.every(term=>row.dataset.index.toLowerCase().includes(term));
-          if (!row.hidden) count++;
-        }
-        label.textContent=count?'共 '+count+' 个案例':'没有匹配的案例，请尝试其他关键词';
-      }
-      field.addEventListener('input',filter);
-      filter();
-    }
   }
   function render(data) {
     const anchor=location.hash.slice(1);
-    const newTarget=anchor.startsWith('case-') && !document.getElementById(anchor) && window.scrollY===0;
+    const newTarget=/^(?:case-|cross-|new-)/.test(anchor) && !document.getElementById(anchor) && window.scrollY===0;
     cms.apply(document,page,data.records);
     refreshSearch(data.records);
     if (newTarget) document.getElementById(anchor)?.scrollIntoView({block:'start'});
