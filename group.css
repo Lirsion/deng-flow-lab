@@ -359,16 +359,20 @@ input,select{border:1px solid #aec4c1;border-radius:5px;background:white;padding
 .foil-demo .sub-link{display:inline-block}
 .flow-demo{position:relative;flex:none;width:55%;margin-left:2%}
 .flow-demo #wake{aspect-ratio:880/450;width:100%;height:auto;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.flow-demo figcaption,.flow-demo label{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
-.flow-demo figcaption{margin:-.25rem auto 0;width:92%;color:#c1e4df;font-size:.85rem;flex-wrap:wrap;gap:.2rem 1rem}
-.flow-demo figcaption a{color:inherit;text-decoration-color:#81b1b1}
-.flow-demo figcaption a:hover{color:white}
+.flow-demo figcaption,.flow-demo .angle-control{display:flex;align-items:center;justify-content:space-between;gap:.65rem}
+.flow-demo figcaption{margin:-.25rem auto 0;width:94%;color:#c1e4df;font-size:.85rem;flex-wrap:wrap;gap:.45rem 1rem}
+.flow-demo figcaption>div:first-child{flex:1 1 18.5rem;text-wrap:balance}
+.flow-demo figcaption strong{font-weight:600;line-height:1.5;color:#ddf6f2}
+.flow-demo .angle-control{white-space:nowrap}
 .flow-demo figcaption span{display:block;color:#a7cecb;font-size:.78rem;line-height:1.6;margin-top:.22rem;text-wrap:balance}
 .flow-demo input{width:clamp(6rem,9vw,9rem);height:36px;cursor:pointer;accent-color:#a0e7db;margin:0;padding:0;border:none;background:transparent}
 .flow-demo output{font:500 .93rem var(--mono);width:4ch;text-align:right;color:white}
+@media(max-width:1180px){
+ .flow-demo figcaption{flex-direction:column;justify-content:center;text-align:center}
+ .flow-demo figcaption>div:first-child{flex:none;max-width:24rem}
+}
 @media(max-width:1050px){
  .flow-demo{width:51%;margin-left:1%}
- .flow-demo figcaption{justify-content:center;text-align:center}
  .mast .opening{font-size:.95rem}
 }
 @media(min-width:721px) and (max-width:940px){
@@ -389,8 +393,7 @@ input,select{border:1px solid #aec4c1;border-radius:5px;background:white;padding
  .foil-demo{display:block;padding:1.25rem .95rem;margin-bottom:2.15rem}
  .flow-demo{width:100%;margin:1.25rem 0 1.7rem}
  .flow-demo figcaption{font-size:.8rem;text-align:center;width:100%;justify-content:space-around}
- .flow-demo label{gap:.65rem}
- .flow-demo input{width:7.5rem}
+ .flow-demo input{width:clamp(5.5rem,30vw,7.5rem)}
 }
 @media(max-width:355px){
  .foil-demo .motion-tools button{padding-inline:.44rem;font-size:.75rem}

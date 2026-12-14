@@ -195,7 +195,11 @@ function joukowski(degrees) {
       fill.addColorStop(0,'#ffffff');fill.addColorStop(.56,'#c9f4ed');fill.addColorStop(1,'#74c3c3');
       strokePath(view.body);c.closePath();c.fillStyle=fill;c.fill();
       c.strokeStyle='#e7fffa';c.lineWidth=.9;c.stroke();
-      if(control)canvas.setAttribute('aria-label','儒科夫斯基翼型周围的二维定常势流，来流从左向右，迎角 '+angle+' 度');
+      if(control){
+        const value=angle+(Math.abs(angle)===1?' degree':' degrees');
+        control.setAttribute('aria-valuetext',value);
+        canvas.setAttribute('aria-label','Streamlines from left to right past a Joukowski airfoil at an angle of attack of '+value+'.');
+      }
     }
     const schedule=()=>{cancelAnimationFrame(pending);pending=requestAnimationFrame(paint)};
     control?.addEventListener('input',schedule);
