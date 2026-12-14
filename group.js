@@ -34,11 +34,12 @@
     }
     switchView(true);
     window.addEventListener('hashchange',()=>switchView(true));
-    for(const link of modes)link.addEventListener('click',e=>{
+    // Reveal the topic before scrolling, even when another research tab is open.
+    for(const link of [...modes,...document.querySelectorAll('.topic-index a')])link.addEventListener('click',e=>{
       if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
       e.preventDefault();
       if(location.hash!==link.hash) history.pushState(null,'',link.hash);
-      switchView(window.innerWidth < 760 || $('.view-bar').getBoundingClientRect().top<0);
+      switchView(!modes.includes(link) || window.innerWidth < 760 || $('.view-bar').getBoundingClientRect().top<0);
     });
     const input=$('.case-search input'),out=$('.case-search span');
     const list=[...document.querySelectorAll('[data-index]')];
@@ -163,7 +164,7 @@ function joukowski(degrees) {
         for(const [x,y] of points)c.lineTo(px(x),py(y));
       };
       const grad=c.createLinearGradient(0,0,880,0);
-      ['#76c5c9','#9ef4e1','#62dad1','#78ccc9'].forEach((col,i)=>grad.addColorStop(i/3,col));
+      ['#6a819a','#2d4869','#3b5879','#667f9e'].forEach((col,i)=>grad.addColorStop(i/3,col));
       c.lineCap='round';c.lineJoin='round';
       // Each line is a constant of the stream function, at uniform flux increments.
       // Plot both sides of the dividing streamline independently, without bridging the foil.
@@ -173,7 +174,7 @@ function joukowski(degrees) {
           strokePath(line);
           c.globalAlpha=(i%5===0?.94:.65)*Math.exp(-.53*level**2);
           c.lineWidth=i%5===0?1.75:1.12;
-          c.strokeStyle=i===0?'#ffcf90':grad;c.stroke();
+          c.strokeStyle=i===0?'#a84329':grad;c.stroke();
           if(i%10===0){
             for(const x of [-3.45,3.45]){
               const j=line.findIndex(p=>p[0]>=x);
@@ -182,7 +183,7 @@ function joukowski(degrees) {
               const y=y0+(y1-y0)*(x-x0)/(x1-x0);
               c.save();
               c.translate(px(x),py(y));c.rotate(Math.atan2(y0-y1,x1-x0));
-              c.fillStyle=i===0?'#ffcf90':'#b9fcf0';
+              c.fillStyle=i===0?'#a84329':'#233f64';
               c.beginPath();c.moveTo(6,0);c.lineTo(-5,-3.2);c.lineTo(-5,3.2);c.closePath();c.fill();
               c.restore();
             }
@@ -192,9 +193,9 @@ function joukowski(degrees) {
       c.globalAlpha=1;
       const a=angle*Math.PI/180;
       const fill=c.createLinearGradient(440+30*Math.sin(a),centre-30*Math.cos(a),440-30*Math.sin(a),centre+30*Math.cos(a));
-      fill.addColorStop(0,'#ffffff');fill.addColorStop(.56,'#c9f4ed');fill.addColorStop(1,'#74c3c3');
+      fill.addColorStop(0,'#345276');fill.addColorStop(.56,'#233c5b');fill.addColorStop(1,'#1a2a3f');
       strokePath(view.body);c.closePath();c.fillStyle=fill;c.fill();
-      c.strokeStyle='#e7fffa';c.lineWidth=.9;c.stroke();
+      c.strokeStyle='#182b43';c.lineWidth=.9;c.stroke();
       if(control){
         const value=angle+(Math.abs(angle)===1?' degree':' degrees');
         control.setAttribute('aria-valuetext',value);
