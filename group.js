@@ -57,53 +57,79 @@
     searchCases();
   }
 
-  // Prescribed rigid foil kinematics. The orange curve plots trailing-edge height versus elapsed time.
-  if($('#moving-foil')){
-    const foil=$('#moving-foil'),tip=$('#trailing-tip'),trace=$('#trace'),pause=$('#pause');
-    const modes=[...document.querySelectorAll('[data-mode]')];
-    const caption=$('#motion-caption');
-    const labels=['升沉 · 翼片上下平移','俯仰 · 翼片绕轴转动','复合运动 · 平移与转动叠加'];
-    let mode=2,phase=.5,playing=!reduce.matches,frame,last,visible=true;
-    function pose(t){
-      const angle=mode===0?0:-17*Math.cos(t);
-      const y=mode===1?97:97-46*Math.sin(t);
-      const a=angle*Math.PI/180;
-      return {angle,y,tx:188+150*Math.cos(a),ty:y+150*Math.sin(a)};
+  // In SVG coordinates y increases downward, and positive rotation raises the nose.
+  if($('#motion-phase')){
+    const foil=$('#moving-foil'),trace=$('#trace'),pause=$('#pause');
+    const modeButtons=[...document.querySelectorAll('[data-mode]')];
+    const caption=$('#motion-caption'),direction=$('#heave-direction');
+    const phase=$('#motion-phase'),position=$('#cycle-position');
+    const labels=[
+      '翼片保持水平。转轴、前缘和后缘一起上下移动，位移始终相同。后缘沿竖直线往返。',
+      '转轴固定，翼片交替抬头和低头。前缘和后缘朝相反的方向运动，后缘沿一段圆弧往返。',
+      caption.textContent
+    ];
+    const pivotX=170,midY=120,strokeAmplitude=62,pitchAmplitude=24;
+    const radius=Number($('#trailing-tip').getAttribute('cx'));
+    const period=6000;
+    let mode=2,cycle=.125,playing=!reduce.matches,frame,last,visible=true;
+
+    function pose(fraction){
+      const t=2*Math.PI*fraction;
+      const y=midY-(mode===1?0:strokeAmplitude*Math.sin(t));
+      const angle=mode===0?0:pitchAmplitude*Math.cos(t);
+      return {y,angle,transform:`translate(${pivotX} ${y}) rotate(${angle})`};
     }
-    function draw() {
-      const {angle,y,tx,ty}=pose(phase);
-      foil.setAttribute('transform',`translate(188 ${y}) rotate(${angle})`);
-      tip.setAttribute('cx',tx);tip.setAttribute('cy',ty);
-      let d=`M${tx} ${ty}`;
-      for(let i=1;i<=88;i++) d+=`L${(tx+(559-tx)*i/88).toFixed(1)} ${pose(phase-i*Math.PI/44).ty.toFixed(1)}`;
-      trace.setAttribute('d',d);
+    // The locus and the foil share the same rigid-body transform and spatial scale.
+    function tipAt(fraction){
+      const {y,angle}=pose(fraction),a=angle*Math.PI/180;
+      return [pivotX+radius*Math.cos(a),y+radius*Math.sin(a)].join(' ');
     }
-    function tick(t){
-      if(last)phase+=Math.min(t-last,50)*Math.PI/2800;
-      last=t;draw();frame=requestAnimationFrame(tick);
+    function draw(){
+      const {y,transform}=pose(cycle);
+      foil.setAttribute('transform',transform);
+      const speed=mode===1?0:Math.cos(2*Math.PI*cycle);
+      direction.setAttribute('visibility',Math.abs(speed)<.12?'hidden':'visible');
+      direction.setAttribute('transform',`translate(87 ${y}) scale(1 ${speed<0?-1:1})`);
+      const percent=Math.round(100*cycle);
+      phase.value=percent;
+      position.textContent=percent+'%';
+    }
+    function tick(now){
+      if(last!=null)cycle=(cycle+(now-last)/period)%1;
+      last=now;
+      draw();
+      frame=requestAnimationFrame(tick);
     }
     function sync(){
-      cancelAnimationFrame(frame);last=0;
+      cancelAnimationFrame(frame);
+      last=null;
       pause.textContent=playing?'暂停':'播放';
       pause.setAttribute('aria-label',pause.textContent+'拍翼示意');
-      if(playing && visible && !document.hidden) frame=requestAnimationFrame(tick);
+      if(playing && visible && !document.hidden)frame=requestAnimationFrame(tick);
     }
     function setMode(i){
       mode=i;
-      modes.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
-      caption.textContent=labels[i]+'。橙线为翼尾高度的变化。';
+      modeButtons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+      caption.textContent=labels[i];
       document.querySelectorAll('#wing-shadows use').forEach((node,j)=>{
-        const p=pose((mode===1?0:Math.PI/2)+j*Math.PI);
-        node.setAttribute('transform',`translate(188 ${p.y}) rotate(${p.angle})`);
+        node.setAttribute('transform',pose((mode===1?0:.25)+j*.5).transform);
       });
+      trace.setAttribute('d','M'+Array.from({length:360},(_,j)=>tipAt(j/360)).join('L')+'Z');
       draw();
     }
-    modes.forEach((b,i)=>b.addEventListener('click',()=>setMode(i)));
+    modeButtons.forEach((b,i)=>b.addEventListener('click',()=>setMode(i)));
     pause.addEventListener('click',()=>{playing=!playing;sync()});
+    phase.addEventListener('input',()=>{
+      playing=false;
+      sync();
+      cycle=phase.valueAsNumber/100;
+      draw();
+    });
     if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(foil.ownerSVGElement);
     document.addEventListener('visibilitychange',sync);
     reduce.addEventListener?.('change',()=>{if(reduce.matches){playing=false;sync()}});
     $('.motion-tools').hidden=false;
+    $('.motion-time').hidden=false;
     setMode(2);sync();
   }
 
