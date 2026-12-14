@@ -106,59 +106,104 @@
     setMode(2);sync();
   }
 
-  // Hero illustration. Deform a family of streamlines through alternating vortex centres.
+// Symmetric Joukowski foil, map constant a=1, uniform speed U=1.
+// C. E. Brennen, Joukowski Airfoils, equations Bged4-Bged6 (beta=0).
+// Angles are measured in the circle plane. Rotate the mapped plane so U points right.
+function joukowski(degrees) {
+  const R=1.13, alpha=degrees*Math.PI/180;
+  const ca=Math.cos(alpha),sa=Math.sin(alpha),k=2*R*sa; // Gamma = -2*pi*k.
+  function map(r,theta) {
+    const x=1-R+r*Math.cos(theta),y=r*Math.sin(theta),inv=1/(x*x+y*y);
+    const X=x*(1+inv),Y=y*(1-inv);
+    return [X*ca+Y*sa,Y*ca-X*sa];
+  }
+  const body=Array.from({length:601},(_,i)=>map(R,i*Math.PI/300));
+  function contour(psi){
+    // The two inverse-sine branches meet where sin(theta-alpha) = sign(psi).
+    // For psi=0 they end separately at the stagnation point and the trailing edge.
+    const side=Math.sign(psi);
+    let lo=R, hi=10;
+    if(side) {
+      for(let i=0;i<48;i++){
+        const r=(lo+hi)/2;
+        if(r-R*R/r+side*k*Math.log(r/R)<Math.abs(psi))lo=r;
+        else hi=r;
+      }
+    }
+    const r0=side?(lo+hi)/2:R;
+    const upstream=[],downstream=[];
+    for(let i=0;i<=170;i++){
+      const r=r0+(10-r0)*(i/170)**2;
+      const s=i===0?(side||-sa):(psi-k*Math.log(r/R))/(r-R*R/r);
+      const a=Math.asin(Math.max(-1,Math.min(1,s)));
+      upstream.push(map(r,alpha+Math.PI-a));
+      downstream.push(map(r,alpha+a));
+    }
+    return side?[upstream.reverse().concat(downstream.slice(1))]:[upstream.reverse(),downstream];
+  }
+  return {body,contour};
+}
   const canvas=$('#wake');
   if(canvas){
-    const c=canvas.getContext('2d');
-    const paint=()=>{
-      const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+    const c=canvas.getContext('2d'), control=$('#incidence');
+    let pending;
+    function paint(){
+      const angle=control?Number(control.value):7;
+      if(control)$('#degrees').textContent=(angle<0?'−'+Math.abs(angle):angle)+'°';
+      const view=joukowski(angle);
+      const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2.5);
       if(!w||!h)return;
-      canvas.width=w*dpr;canvas.height=h*dpr;
-      c.setTransform(w*dpr/910,0,0,h*dpr/520,0,0);
-      const vortices=[[457,310,119,-1],[648,186,138,1],[860,304,153,-1]];
-      let seed=731;
-      function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
-      const stream=(x,z)=>{
-        const amp=Math.exp(-Math.pow((x-224)/113,2));
-        let y=260+z+amp*(Math.sign(z)*34*Math.exp(-Math.abs(z)/82)-(x-226)*.23*Math.exp(-Math.abs(z)/133));
-        y+=Math.sin((x-303)/69)*Math.min(1,Math.max(0,(x-298)/170))*Math.exp(-z*z/42000)*29;
-        for(const [cx,cy,r,sign] of vortices){
-          const dx=x-cx,dy=y-cy,q=(dx*dx+dy*dy)/(r*r);
-          if(q>2.25)continue;
-          const angle=sign*9.2*Math.exp(-3.0*q);
-          x=cx+dx*Math.cos(angle)-dy*Math.sin(angle);
-          y=cy+dy*Math.cos(angle)+dx*Math.sin(angle);
-        }
-        return [x,y];
-      };
-      c.lineCap='round';
-      for(let i=0;i<205;i++){
-        const z=(i-102)*2.42+.89;
-        const opacity=Math.exp(-z*z/20100);
-        c.lineWidth=.5+rnd()*.82;
-        c.strokeStyle=(i%13===0?'#f6dcab':i%3===0?'#b6ece7':'#59d4c6');
-        c.globalAlpha=(.08+.57*rnd())*opacity;
+      canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+      // Preserve the aspect ratio of the physical coordinates even on small screens.
+      const scale=canvas.width/880, centre=canvas.height/(2*scale);
+      c.setTransform(scale,0,0,scale,0,0);
+      const px=x=>440+89*x,py=y=>centre-89*y;
+      const strokePath=points=>{
         c.beginPath();
-        for(let j=-15;j<=990;j+=1.25)c.lineTo(...stream(j,z));
-        c.stroke();
-      }
-      for(let i=0;i<2200;i++){
-        const x=rnd()*914,z=(rnd()-.5)*460;
-        const [px,py]=stream(x,z);
-        c.fillStyle=i%12===0?'#f8ca84':'#ccfffa';c.globalAlpha=rnd()*.74*Math.exp(-z*z/34000);
-        c.beginPath();c.arc(px,py,rnd()*1.2+.25,0,Math.PI*2);c.fill();
+        for(const [x,y] of points)c.lineTo(px(x),py(y));
+      };
+      const grad=c.createLinearGradient(0,0,880,0);
+      ['#76c5c9','#9ef4e1','#62dad1','#78ccc9'].forEach((col,i)=>grad.addColorStop(i/3,col));
+      c.lineCap='round';c.lineJoin='round';
+      // Each line is a constant of the stream function, at uniform flux increments.
+      // Plot both sides of the dividing streamline independently, without bridging the foil.
+      for(let i=-60;i<=60;i++){
+        const level=i*.068;
+        for(const line of view.contour(level)){
+          strokePath(line);
+          c.globalAlpha=(i%5===0?.94:.65)*Math.exp(-.53*level**2);
+          c.lineWidth=i%5===0?1.75:1.12;
+          c.strokeStyle=i===0?'#ffcf90':grad;c.stroke();
+          if(i%10===0){
+            for(const x of [-3.45,3.45]){
+              const j=line.findIndex(p=>p[0]>=x);
+              if(j<1)continue;
+              const [x0,y0]=line[j-1],[x1,y1]=line[j];
+              const y=y0+(y1-y0)*(x-x0)/(x1-x0);
+              c.save();
+              c.translate(px(x),py(y));c.rotate(Math.atan2(y0-y1,x1-x0));
+              c.fillStyle=i===0?'#ffcf90':'#b9fcf0';
+              c.beginPath();c.moveTo(6,0);c.lineTo(-5,-3.2);c.lineTo(-5,3.2);c.closePath();c.fill();
+              c.restore();
+            }
+          }
+        }
       }
       c.globalAlpha=1;
-      c.translate(218,260);c.rotate(-.193);
-      let foil=c.createLinearGradient(0,-16,0,18);
-      foil.addColorStop(0,'#f0fffc');foil.addColorStop(1,'#7ac6bf');
-      c.fillStyle=foil;c.beginPath();c.moveTo(-88,0);
-      c.bezierCurveTo(-88,-27,-9,-27,127,0);c.bezierCurveTo(-9,27,-88,27,-88,0);c.fill();
-    };
+      const a=angle*Math.PI/180;
+      const fill=c.createLinearGradient(440+30*Math.sin(a),centre-30*Math.cos(a),440-30*Math.sin(a),centre+30*Math.cos(a));
+      fill.addColorStop(0,'#ffffff');fill.addColorStop(.56,'#c9f4ed');fill.addColorStop(1,'#74c3c3');
+      strokePath(view.body);c.closePath();c.fillStyle=fill;c.fill();
+      c.strokeStyle='#e7fffa';c.lineWidth=.9;c.stroke();
+      if(control)canvas.setAttribute('aria-label','儒科夫斯基翼型周围的二维定常势流，来流从左向右，迎角 '+angle+' 度');
+    }
+    const schedule=()=>{cancelAnimationFrame(pending);pending=requestAnimationFrame(paint)};
+    control?.addEventListener('input',schedule);
     paint();
-    if('ResizeObserver' in window)new ResizeObserver(paint).observe(canvas);
-    else window.addEventListener('resize',paint);
+    if('ResizeObserver' in window)new ResizeObserver(schedule).observe(canvas);
+    else window.addEventListener('resize',schedule);
   }
+
 })();
 
 

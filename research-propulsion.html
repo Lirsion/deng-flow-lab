@@ -7,18 +7,18 @@
   <meta name="theme-color" content="#ffffff" />
   <title>拍翼 · Jian's Group</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2215%22%20fill%3D%22white%22%2F%3E%3Cpath%20fill%3D%22%2319464e%22%20d%3D%22M5%2020H31Q42%2020%2050%2026L44%2032Q36%2028%2030%2028H5Zm0%2015H30Q36%2035%2041%2038L35%2044Q31%2043%2027%2043H5Zm0%2015H30L24%2056Q21%2058%2016%2058H5Zm70%209H49Q40%2059%2030%2055L36%2049Q44%2052%2051%2052H75Zm0-13H52Q47%2046%2041%2044L47%2038Q51%2039%2055%2039H75Zm0-13H56L51%2032L57%2026L62%2026H75Z%22%2F%3E%3C%2Fsvg%3E" />
-  <link rel="stylesheet" href="group.css?v=flow-09" />
+  <link rel="stylesheet" href="group.css?v=flow-10" />
 </head>
 <body class="inner-page research-page">
   <a class="skip-link" href="#main">跳至正文</a>
   <header class="site-header" id="top">
-    <a class="brand" href="index.html?v=flow-09" aria-label="Jian's Group 首页">
+    <a class="brand" href="index.html?v=flow-10" aria-label="Jian's Group 首页">
       <span>Jian's Group</span>
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">菜单</button>
     <nav id="nav" aria-label="主导航">
-      <a href="index.html?v=flow-09">首页</a>
-      <a href="research.html?v=flow-09" aria-current="page">研究</a>
+      <a href="index.html?v=flow-10">首页</a>
+      <a href="research.html?v=flow-10" aria-current="page">研究</a>
       <a href="publications.html?v=flow-09">成果</a>
       <a href="people.html?v=flow-09">团队</a>
       <a href="activities.html?v=flow-09">活动</a>
@@ -29,8 +29,8 @@
 
   <main id="main">
 <div class="wrap topic">
-    <div class="topic-toolbar"><a href="research.html?v=flow-09#directions">‹ &nbsp;全部研究方向</a>
-      <details class="picker"><summary>切换方向</summary><div><a href="research-stratified-flow.html?v=flow-09">分层流</a><a href="research-fluid-structure.html?v=flow-09">流固耦合与稳定性</a><a href="research-data-driven.html?v=flow-09">数据驱动流动建模</a><a href="research-cavitation.html?v=flow-09">空化与多相流</a><a href="research-fish-schools.html?v=flow-09">鱼群集体游动</a></div></details>
+    <div class="topic-toolbar"><a href="research.html?v=flow-10#directions">‹ &nbsp;全部研究方向</a>
+      <details class="picker"><summary>切换方向</summary><div><a href="research-stratified-flow.html?v=flow-09">分层流</a><a href="research-fluid-structure.html?v=flow-09">流固耦合与稳定性</a><a href="research-data-driven.html?v=flow-10">数据驱动流动建模</a><a href="research-cavitation.html?v=flow-09">空化与多相流</a><a href="research-fish-schools.html?v=flow-10">鱼群集体游动</a></div></details>
     </div>
     <section class="topic-start" id="propulsion" aria-labelledby="propulsion-title">
      <div class="topic-primary"><p class="eyeline">01 &nbsp; / &nbsp; Flapping foils</p>
@@ -44,6 +44,36 @@
       </figure>
        <aside class="takeaway"><a href="#case-2">主要发现 <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a><p>在振荡翼模拟中，密度分层越强，推进效率达到峰值时的斯特劳哈尔数越大。保持行程和来流速度不变时，这意味着最佳扑动频率更高。</p></aside>
      </div>
+    </section>
+    <section id="foil-motion" class="foil-demo" aria-labelledby="foil-motion-title">
+      <div><h2 id="foil-motion-title">拍翼的两种基本运动</h2>
+        <p>翼片上下平移称为升沉，绕轴转动称为俯仰。两种运动叠加时，翼尾的轨迹还取决于它们的相位差。</p>
+        <a class="sub-link" href="#case-2">水的密度随深度变化，翼片怎样拍动才更省力？ <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+      </div><div class="motion">
+   <svg viewBox="0 0 560 194" role="img" aria-label="拍翼运动示意，展示升沉、俯仰与两者叠加时的翼型位置和角度">
+     <defs>
+       <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#146164" stroke-opacity=".15" stroke-width="1"/></pattern>
+       <path id="wing" d="M-54 0C-54 -23 30 -26 150 0C30 26 -54 23 -54 0Z"/>
+     </defs>
+     <rect width="560" height="194" fill="url(#grid)"/>
+     <path d="M0 97H560M188 0V194" stroke="#438986" stroke-opacity=".58" stroke-dasharray="5 6"/>
+     <g stroke="#277977" stroke-width="1.8" fill="none"><path d="M16 73h54l-7-5m7 5-7 5M16 97h54l-7-5m7 5-7 5M16 121h54l-7-5m7 5-7 5"/></g>
+     <g id="wing-shadows" fill="#82bcb7" fill-opacity=".14" stroke="#639d99" stroke-dasharray="5 4" stroke-width="1.15">
+       <use href="#wing" transform="translate(188 48)"/><use href="#wing" transform="translate(188 146)"/>
+     </g>
+     <g id="moving-foil" transform="translate(188 97) rotate(-16)">
+       <use href="#wing" fill="#15565e" stroke="#123d47"/><path d="M-46 0H135" stroke="white" opacity=".43" stroke-dasharray="4 4"/>
+       <circle r="5.5" fill="#fff" stroke="#dd713b" stroke-width="3"/>
+     </g>
+     <path id="trace" d="M332 56Q386 16 439 97T559 97" stroke="#d26c38" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+     <circle id="trailing-tip" cx="332" cy="56" r="4.4" fill="#d26c38"/>
+   </svg>
+   <div class="motion-tools" hidden>
+     <div role="group" aria-label="拍翼运动模式"><button type="button" data-mode="0" aria-pressed="false">升沉</button><button type="button" data-mode="1" aria-pressed="false">俯仰</button><button type="button" data-mode="2" aria-pressed="true">复合运动</button></div>
+     <button id="pause" type="button" aria-label="暂停拍翼示意">暂停</button>
+   </div>
+   <p id="motion-caption" aria-live="polite">拍翼运动示意 · 橙线记录翼尾高度随时间的变化</p>
+</div>
     </section>
     <section class="research-cases" aria-labelledby="research-cases">
       <div class="section-bar"><h2 id="research-cases">研究案例</h2><a class="sub-link" href="#papers">相关论文 ↓</a></div>
@@ -76,7 +106,7 @@
         </article>
     </section>
     <section class="cross-detail"><h2>交叉研究</h2>
-    <a class="peer" href="research.html?v=flow-09#cross-layers"><span>拍翼 × 分层流</span><strong>水体分层，拍翼的最佳节律会变吗？</strong><svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a><a class="peer" href="research.html?v=flow-09#cross-wake"><span>拍翼 × 流固耦合与稳定性</span><strong>上下振荡的翼，尾迹怎样变成三维？</strong><svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+    <a class="peer" href="research.html?v=flow-10#cross-layers"><span>拍翼 × 分层流</span><strong>水体分层，拍翼的最佳节律会变吗？</strong><svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a><a class="peer" href="research.html?v=flow-10#cross-wake"><span>拍翼 × 流固耦合与稳定性</span><strong>上下振荡的翼，尾迹怎样变成三维？</strong><svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
     <a class="further" href="research-stratified-flow.html?v=flow-09#case-2">对照阅读 &nbsp; · &nbsp; 沉降颗粒身后的轻流体，如何改变它的运动方向？</a></section>
     <section class="topic-papers paper-list">
         <h2 id="papers">相关论文</h2>
@@ -105,15 +135,15 @@
         </ul>
         <p><a href="publications.html?v=flow-09#propulsion">查看该方向全部论文 <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a></p>
       </section>
-    <div class="section-bar bottom-bar"><a class="sub-link" href="research.html?v=flow-09#cases">浏览全部案例 <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a><a class="sub-link" href="#top">返回顶部 ↑</a></div>
+    <div class="section-bar bottom-bar"><a class="sub-link" href="research.html?v=flow-10#cases">浏览全部案例 <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a><a class="sub-link" href="#top">返回顶部 ↑</a></div>
   </div>
 </main>
 
   <footer><div class="wrap foot">
-    <a class="brand footer-brand" aria-label="Jian's Group 首页" href="index.html?v=flow-09"><span>Jian's Group</span></a>
+    <a class="brand footer-brand" aria-label="Jian's Group 首页" href="index.html?v=flow-10"><span>Jian's Group</span></a>
     <p>Flow · Structure · Intelligence</p>
     <p>© <span id="year"></span> Jian's Group · Zhejiang University</p>
   </div></footer>
-  <script src="group.js?v=flow-09"></script>
+  <script src="group.js?v=flow-10"></script>
 </body>
 </html>
